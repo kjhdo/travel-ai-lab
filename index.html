@@ -411,12 +411,16 @@ footer b{color:var(--ink2)}
 - 동행: <span class="ph" data-k="pax">[친구 2명]</span> / 하루 걷는 양: <span class="ph" data-k="walk">[8,000보 이내]</span>
 - 취향: <span class="ph" data-k="taste">[시장 먹거리, 조용한 카페, 미술관]</span>
 - 하루 세 끼 식당 후보를 각 2곳씩 (현지식 위주, 예약 필요 여부 표시)
+- 식당·관광지 이름은 한국어 + 현지어(일본어/영문)를 같이 적어줘. 지도 앱에 그대로 검색하거나 택시 기사님께 화면을 보여줄 수 있게.
+- 영업시간·휴무일·예약 필요 여부는 최근 정보로 확인하고, 확인한 공식 사이트 링크도 함께 달아줘.
 - 이동수단(지하철/도보/택시)과 이동 시간, 예상 비용(현지 통화 + 원화)
 - 표 형식: 시간 | 장소 | 할 일 | 이동 | 비용
 - 첫날은 도착 후 짐 푸는 시간을 넣고, 마지막 날은 비행기 출발 2시간 30분 전 공항 도착으로.</pre>
       </div>
 
       <div class="point"><span class="ic">🔍</span><span><b>확인 포인트</b> — 첫날 도착 시간과 마지막 날 공항 도착 시간이 Step 1의 항공편과 맞는지 보세요. AI가 시간을 어긋나게 짜는 경우가 가장 흔합니다.</span></div>
+
+      <div class="point warnred"><span class="ic">⏰</span><span><b>영업시간·휴무일은 꼭 교차 확인</b> — AI는 몇 년 전 블로그를 근거로 영업시간이나 휴무일을 자신 있게 틀리게 알려주는 일이 많습니다. 식당·관광지 이름으로 <b>공식 사이트나 지도 앱의 최신 정보</b>를 한 번 대조하고, 예약이 필요한 곳은 AI가 준 링크를 직접 열어 확인하세요.</span></div>
 
       <label class="checkrow">
         <input type="checkbox" data-step="2">
@@ -436,12 +440,13 @@ footer b{color:var(--ink2)}
       </div>
     </div>
     <div class="step-body">
-      <p class="lead">일정표는 한 번에 완벽하지 않습니다. <strong>한 번에 하나씩</strong> 부탁하는 것이 요령입니다. 아래 <strong>①~③ 중 하나만</strong> 골라 복사해 붙여넣으세요.</p>
+      <p class="lead">일정표는 한 번에 완벽하지 않습니다. <strong>한 번에 하나씩</strong> 부탁하는 것이 요령입니다. 아래 <strong>①~④ 중 하나만</strong> 골라 복사해 붙여넣으세요.</p>
 
       <div class="tabs" role="tablist" aria-label="수정 조건 고르기">
         <button class="tab is-on" type="button" role="tab" aria-selected="true" data-tab="rain">① 비 오는 날</button>
         <button class="tab" type="button" role="tab" aria-selected="false" data-tab="walk">② 걷기 최소화</button>
         <button class="tab" type="button" role="tab" aria-selected="false" data-tab="money">③ 예산 절감</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="again">④ 이미 간 곳 빼기</button>
       </div>
 
       <div class="tabpanel" data-panel="rain">
@@ -465,7 +470,14 @@ footer b{color:var(--ink2)}
         </div>
       </div>
 
-      <div class="point"><span class="ic">💡</span><span><b>요령</b> — "바뀐 부분만 보여줘"를 꼭 붙이세요. 그러지 않으면 일정표를 처음부터 다시 써서 앞의 좋은 부분까지 바뀝니다. 조건을 두 개 이상 한꺼번에 주면 AI가 하나를 빠뜨리기도 합니다.</span></div>
+      <div class="tabpanel" data-panel="again" hidden>
+        <div class="promptcard">
+          <div class="ptool"><span class="plabel">프롬프트 3-④</span><button class="copy" type="button">⧉ 복사</button></div>
+<pre class="prompt">이미 간 곳과 먹은 메뉴는 빼고, 아직 안 가 본 곳으로 다시 추천해줘. 바뀐 부분만 표로 보여줘.</pre>
+        </div>
+      </div>
+
+      <div class="point"><span class="ic">💡</span><span><b>요령</b> — "바뀐 부분만 보여줘"를 꼭 붙이세요. 그러지 않으면 일정표를 처음부터 다시 써서 앞의 좋은 부분까지 바뀝니다. 조건을 두 개 이상 한꺼번에 주면 AI가 하나를 빠뜨리기도 합니다. <b>여행 중에도 같은 대화</b>에 "이미 간 곳은 빼고 남은 일정만 다시 짜줘"라고 이어서 물으면, 앞의 조건을 기억한 채 필요한 부분만 고쳐 줍니다.</span></div>
 
       <label class="checkrow">
         <input type="checkbox" data-step="3">
@@ -549,8 +561,15 @@ footer b{color:var(--ink2)}
         </div>
       </div>
 
-      <h3 class="h3"><span class="dot"></span> 먼저 끝났다면 — 보너스 미션 3가지</h3>
-      <p class="lead" style="font-size:14.5px">같은 대화에 이어서 부탁하면 됩니다. 하나만 골라도, 셋 다 해도 좋습니다.</p>
+      <h3 class="h3"><span class="dot"></span> 여행 중에는 이렇게 씁니다 <span style="font-weight:600;font-size:12.5px;color:var(--ink3)">(같은 대화에 이어서)</span></h3>
+      <div class="how">
+        <div class="it"><span class="sn">📷</span><span><span class="tt">메뉴판·영수증 사진</span><span class="dd">폰으로 찍어 대화창에 붙이고 "이 메뉴판 번역해주고, 이 가격이 이 동네에서 적정한지 알려줘"라고 물으면 됩니다. 사진을 그대로 읽어 줍니다.</span></span></div>
+        <div class="it"><span class="sn">🗺️</span><span><span class="tt">지도·택시용 현지어</span><span class="dd">일정표에 적힌 현지어 이름을 복사해 지도 앱에 검색하고, 택시 기사님께는 그 화면을 그대로 보여주세요. 말이 통하지 않아도 목적지는 전달됩니다.</span></span></div>
+        <div class="it"><span class="sn">📱</span><span><span class="tt">직원에게 큰 글씨로</span><span class="dd">주문·회화 카드를 화면 가득 띄워 보여주면 손짓보다 빠릅니다. 아래 보너스 ③에서 만듭니다.</span></span></div>
+      </div>
+
+      <h3 class="h3"><span class="dot"></span> 먼저 끝났다면 — 보너스 미션 4가지</h3>
+      <p class="lead" style="font-size:14.5px">같은 대화에 이어서 부탁하면 됩니다. 하나만 골라도, 넷 다 해도 좋습니다.</p>
 
       <div class="promptcard">
         <div class="ptool"><span class="plabel">보너스 ① 환율 계산기 탭</span><button class="copy" type="button">⧉ 복사</button></div>
@@ -563,14 +582,13 @@ footer b{color:var(--ink2)}
       </div>
 
       <div class="promptcard">
-        <div class="ptool"><span class="plabel">보너스 ③ 현지 회화 카드</span><button class="copy" type="button">⧉ 복사</button></div>
-<pre class="prompt">'회화' 탭을 추가해줘. 공항·식당·길찾기에서 쓸 <span class="ph">[일본어]</span> 표현 12개를 카드로 보여주고, 카드를 누르면 큰 글씨로. 발음은 한글 표기로.</pre>
+        <div class="ptool"><span class="plabel">보너스 ③ 현지 회화·주문 카드</span><button class="copy" type="button">⧉ 복사</button></div>
+<pre class="prompt">'회화' 탭을 추가해줘. 공항·식당·길찾기에서 쓸 <span class="ph">[일본어]</span> 표현 12개를 카드로 보여주고, 카드를 누르면 화면 가득 큰 글씨로 커져서 직원에게 그대로 보여줄 수 있게 해줘. 발음은 한글 표기로.</pre>
       </div>
 
-      <p class="lead" style="font-size:14.5px;margin-top:10px">여유가 있으면 '정산' 탭도 재미있습니다.</p>
       <div class="promptcard">
-        <div class="ptool"><span class="plabel">보너스 ＋ 정산 탭</span><button class="copy" type="button">⧉ 복사</button></div>
-<pre class="prompt">지출 금액과 인원 수를 넣으면 1인당 얼마인지 계산해주는 '정산' 탭을 추가해줘.</pre>
+        <div class="ptool"><span class="plabel">보너스 ④ 간편 정산 탭</span><button class="copy" type="button">⧉ 복사</button></div>
+<pre class="prompt">'정산' 탭을 추가해줘. 쓴 돈을 항목별로 적으면 합계와 1인당 금액을 자동으로 계산하고, 지출 내역도 localStorage에 저장해줘. 통화는 <span class="ph">[엔]</span>으로 적고 원화 환산도 같이 보여줘.</pre>
       </div>
 
       <h3 class="h3"><span class="dot"></span> 막혔을 때 — 당황하지 말고 이 네 줄</h3>
