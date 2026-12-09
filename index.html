@@ -94,6 +94,18 @@ main.wrap{padding-top:22px;padding-bottom:90px}
 .qmsg{margin:10px 0 0;font-size:13px;font-weight:700;color:#a82f2f;background:#fdf1f1;border:1px solid #f2d0d0;border-radius:10px;padding:9px 12px;line-height:1.45}
 .qmsg[hidden]{display:none}
 
+/* ── step inline fill (step 2 · step 3) ── */
+.stepfill{display:grid;gap:9px;background:#f2f9ff;border:1.5px solid #cfe6f7;border-radius:14px;padding:13px 15px;margin:14px 0 12px}
+.stepfill .tt{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13.5px;font-weight:800;color:#1a5d85}
+.stepfill .badge-mini{font-size:11px;font-weight:900;letter-spacing:.02em;background:#dceffb;color:#1a6c9e;border-radius:99px;padding:2px 8px}
+.stepfill .row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.stepfill label{font-size:12.5px;font-weight:800;color:#2a6589;flex:0 0 auto}
+.stepfill input{flex:1 1 190px;min-width:0;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #cdddea;border-radius:10px;padding:10px 12px;min-height:44px}
+.stepfill input::placeholder{color:#a9b7c2}
+.stepfill input:focus{outline:2px solid #94cdec;outline-offset:1px;border-color:var(--accent2)}
+.stepfill .hint{font-size:12.5px;color:var(--ink2);font-weight:600;margin:0;line-height:1.5}
+.stepfill .hint b{color:#1a6c9e}
+
 /* ── chips nav ── */
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 16px;margin-top:2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -296,7 +308,7 @@ footer b{color:var(--ink2)}
     <div class="qhead">
       <h2>내 조건 빠른 입력</h2><span class="pill">선택</span>
     </div>
-    <p class="qhint">여기에 적으면 아래 모든 프롬프트의 <span class="ph">[대괄호]</span> 자리가 <b>실시간으로</b> 바뀝니다. <b>비워 두면 예시(오사카) 그대로</b> 복사되니, 그냥 넘어가도 됩니다.</p>
+    <p class="qhint">여기에 적으면 아래 모든 프롬프트의 <span class="ph">[대괄호]</span> 자리가 <b>실시간으로</b> 바뀝니다. <b>비워 두면 예시(오사카) 그대로</b> 복사되니, 그냥 넘어가도 됩니다. Step 2의 <b>고른 동네</b>(예: 난바)는 Step 2 안의 입력칸에 따로 적습니다.</p>
     <div class="qgrid">
       <div class="field dest"><label for="f-dest">여행지</label><input id="f-dest" data-bind="destination" type="text" placeholder="오사카" autocomplete="off"></div>
       <div class="field"><label for="f-d1">가는 날</label><input id="f-d1" data-bind="departDate" type="date" min="2024-01-01" max="2035-12-31"></div>
@@ -395,7 +407,7 @@ footer b{color:var(--ink2)}
         <div class="fprow"><span class="fptag free">무료 버전에서도 충분</span><p>동네 특징과 공항 교통편은 웹 검색으로 <b>30초 안에</b> 나옵니다. 다만 <b>1박 가격대와 교통 요금은 조회 시점의 추정치</b>이니, 예약 전에 함께 받은 공식 사이트나 숙박 예약 앱에서 실제 가격을 확인하세요.</p></div>
       </div>
 
-      <div class="point"><span class="ic">🔍</span><span><b>확인 포인트</b> — 표에 <b>동네 이름이 현지어까지</b> 나왔나요? 공항에서 걸리는 시간과 요금이 표로 정리됐는지 보고, <b>마음에 드는 동네 1곳을 골라 두세요.</b> 그 동네 이름을 Step 2에 넣습니다.</span></div>
+      <div class="point"><span class="ic">🔍</span><span><b>확인 포인트</b> — 표에 <b>동네 이름이 현지어까지</b> 나왔나요? 공항에서 걸리는 시간과 요금이 표로 정리됐는지 보고, <b>마음에 드는 동네 1곳을 골라 두세요.</b> 그 동네 이름은 Step 2 위쪽 <b>'고른 동네' 칸</b>에 적으면 프롬프트 2에 자동으로 들어갑니다.</span></div>
 
       <label class="checkrow">
         <input type="checkbox" data-step="1">
@@ -415,13 +427,22 @@ footer b{color:var(--ink2)}
       </div>
     </div>
     <div class="step-body">
-      <p class="lead">마음에 드는 동네를 하나 골랐으면 <strong>같은 대화에 이어서</strong> 붙여넣습니다.</p>
+      <p class="lead">마음에 드는 동네를 하나 골랐으면 <strong>아래 칸에 그 동네 이름만 적고</strong>, 프롬프트 2를 <strong>같은 대화에 이어서</strong> 붙여넣습니다.</p>
+
+      <div class="stepfill">
+        <div class="tt">📍 이 단계에서 채울 값 <span class="badge-mini">적으면 프롬프트 2에 바로 들어갑니다</span></div>
+        <div class="row">
+          <label for="f-area">Step 1에서 고른 동네</label>
+          <input id="f-area" data-bind="area" type="text" placeholder="예: 난바, 우메다" autocomplete="off" enterkeyhint="done">
+        </div>
+        <p class="hint">적는 순간 아래 프롬프트 2의 <b>동네·숙소 자리</b>가 바로 바뀝니다(연두색). 비워 두면 예시(<b>난바</b>)로 복사되니, 예시 동네를 그대로 해도 됩니다. 숙소는 적은 동네로 '<b>○○ 근처 호텔</b>'처럼 자동으로 바뀝니다.</p>
+      </div>
 
       <div class="promptcard">
         <div class="ptool"><span class="plabel">프롬프트 2<span class="hint">같은 대화에 이어서</span></span><button class="copy" type="button">⧉ 복사</button></div>
-<pre class="prompt">이제 Step 1에서 고른 <span class="ph">[난바]</span> 동네를 숙소 거점으로 잡고 <span class="ph" data-k="nights">[2박 3일]</span> 일정표를 짜줘. 첫날 오전에 공항에 도착하고, 마지막 날 오후에 공항에서 출발하는 걸로.
+<pre class="prompt">이제 Step 1에서 고른 <span class="ph" data-k="area">[난바]</span> 동네를 숙소 거점으로 잡고 <span class="ph" data-k="nights">[2박 3일]</span> 일정표를 짜줘. 첫날 오전에 공항에 도착하고, 마지막 날 오후에 공항에서 출발하는 걸로.
 
-- 숙소: <span class="ph">[난바 근처 호텔]</span>
+- 숙소: <span class="ph" data-k="areaHotel">[난바 근처 호텔]</span>
 - 동행: <span class="ph" data-k="pax">[친구 2명]</span> / 하루 걷는 양: <span class="ph" data-k="walk">[8,000보 이내]</span>
 - 취향: <span class="ph" data-k="taste">[시장 먹거리, 조용한 카페, 미술관]</span>
 - 하루 세 끼 식당 후보를 각 1곳 + 대안 한 줄씩 (현지식 위주, 예약 필요 여부 표시)
@@ -479,9 +500,18 @@ footer b{color:var(--ink2)}
       </div>
 
       <div class="tabpanel" data-panel="money" hidden>
+        <div class="stepfill" style="margin-top:0">
+          <div class="tt">💸 이 탭에서 바꿀 금액 <span class="badge-mini">선택 · 적으면 아래 프롬프트에 바로 들어갑니다</span></div>
+          <div class="row">
+            <label for="f-cut">1인 예산 줄이기</label>
+            <input id="f-cut" data-bind="cutBudget" type="text" placeholder="20만원" autocomplete="off">
+            <label for="f-meal">한 끼 예산</label>
+            <input id="f-meal" data-bind="mealBudget" type="text" placeholder="1만 5천원" autocomplete="off">
+          </div>
+        </div>
         <div class="promptcard">
           <div class="ptool"><span class="plabel">프롬프트 3-③</span><button class="copy" type="button">⧉ 복사</button></div>
-<pre class="prompt">예산을 1인 <span class="ph">[20만원]</span> 줄여야 해. 식당은 한 끼 <span class="ph">[1만 5천원]</span> 이하로 바꿔줘.</pre>
+<pre class="prompt">예산을 1인 <span class="ph" data-k="cutBudget">[20만원]</span> 줄여야 해. 식당은 한 끼 <span class="ph" data-k="mealBudget">[1만 5천원]</span> 이하로 바꿔줘.</pre>
         </div>
       </div>
 
@@ -718,11 +748,20 @@ footer b{color:var(--ink2)}
     return dateWarning() === "";
   }
 
+  function areaName() {
+    return (inputs.area || "").trim()
+      .replace(/\s*(근처|인근|주변)\s*(호텔|숙소|게스트하우스)?\s*$/, "")
+      .replace(/\s*(호텔|숙소|게스트하우스)\s*$/, "")
+      .trim();
+  }
+
   function valueFor(k) {
     if (!datesOK() && (k === "nights" || k === "departDate" || k === "returnDate")) { return ""; }
     if (k === "nights") { return nightsText(); }
     if (k === "departDate") { return fmtDate(inputs.departDate); }
     if (k === "returnDate") { return fmtDate(inputs.returnDate); }
+    if (k === "area") { return areaName(); }
+    if (k === "areaHotel") { var a = areaName(); return a ? a + " 근처 호텔" : ""; }
     return (inputs[k] || "").trim();
   }
 
