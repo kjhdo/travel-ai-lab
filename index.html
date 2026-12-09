@@ -144,6 +144,15 @@ pre.prompt{margin:0;padding:14px 16px;font-family:var(--mono);font-size:13.5px;l
 .point .ic{flex:0 0 auto}
 .point b{color:inherit}
 
+/* ── free / paid note (step 1) ── */
+.freepaid{background:#f1f8fc;border:1px solid #cfe3f1;border-left:5px solid var(--accent2);border-radius:12px;padding:12px 14px;margin:12px 0;display:grid;gap:9px;font-size:14.5px;color:#23414f;line-height:1.6}
+.freepaid p{margin:0}
+.freepaid b{color:#0f4570}
+.fprow{display:flex;gap:9px;align-items:flex-start}
+.fptag{flex:0 0 auto;font-size:11.5px;font-weight:900;letter-spacing:.02em;border-radius:99px;padding:2px 9px;margin-top:2px;white-space:nowrap}
+.fptag.free{background:#e3f0fa;color:#1a6c9e}
+.fptag.paid{background:#fdf0dd;color:#8a5a00}
+
 /* ── tabs (step 3) ── */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 12px}
 .tab{font:inherit;font-size:14px;font-weight:800;color:var(--ink2);background:#fff;border:1px solid #cdddea;border-radius:11px;padding:10px 15px;min-height:44px;cursor:pointer}
@@ -383,6 +392,11 @@ footer b{color:var(--ink2)}
 3) 각 편을 실제로 예매할 수 있는 공식 사이트 링크를 함께 달아줘. 가격은 조회 시점 기준이라 바뀔 수 있다는 점도 알려줘.
 4) 마지막에 '가장 저렴한 편'과 '시간이 편한 편'을 하나씩, 이유와 함께 추천해줘.
 5) 실시간 가격이 확인되지 않으면 '가격 미확인'으로 적고 공식 예매 링크만 남겨줘. 확인한 척하지 마.</pre>
+      </div>
+
+      <div class="freepaid" role="note">
+        <div class="fprow"><span class="fptag free">무료 버전 · 기본 진행</span><p>무료 버전의 일반 웹 검색은 항공사·예매처의 <b>실시간 운임을 직접 조회하지 못하므로</b> 표에 <b>‘가격 미확인’</b>으로 뜨는 것이 <b>정상</b>입니다. 표에 나온 항공사·편명과 공식 링크(<a href="https://flight.naver.com" target="_blank" rel="noopener">네이버 항공권</a> · <a href="https://www.google.com/travel/flights" target="_blank" rel="noopener">Google 항공권</a>)를 눌러 <b>실제 가격만 확인한 뒤 Step 2로 넘어가세요.</b></p></div>
+        <div class="fprow"><span class="fptag paid">유료 계정 참고</span><p>유료 계정에서 <b>에이전트(직접 탐색) 모드</b>를 쓰면 3~4분 정도 걸려 Google 항공권 등에서 실제 예약가까지 직접 조회해 줍니다. (단, 수업은 60분 진도를 맞추기 위해 <b>무료 버전 기준으로</b> 함께 진행합니다.)</p></div>
       </div>
 
       <div class="point"><span class="ic">🔍</span><span><b>확인 포인트</b> — 표에 링크가 붙었나요? 링크를 눌러 실제 가격·시간이 표와 맞는지 한 번만 대조해 보세요.</span></div>
