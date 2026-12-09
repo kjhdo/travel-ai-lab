@@ -105,6 +105,10 @@ main.wrap{padding-top:22px;padding-bottom:90px}
 .stepfill input:focus{outline:2px solid #94cdec;outline-offset:1px;border-color:var(--accent2)}
 .stepfill .hint{font-size:12.5px;color:var(--ink2);font-weight:600;margin:0;line-height:1.5}
 .stepfill .hint b{color:#1a6c9e}
+.stepfill .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stepfill .cell{display:flex;flex-direction:column;gap:4px;min-width:0}
+.stepfill .cell label{margin:0}
+@media (max-width:560px){.stepfill .row2{grid-template-columns:1fr}}
 
 /* ── chips nav ── */
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 16px;margin-top:2px;scrollbar-width:none}
@@ -502,11 +506,9 @@ footer b{color:var(--ink2)}
       <div class="tabpanel" data-panel="money" hidden>
         <div class="stepfill" style="margin-top:0">
           <div class="tt">💸 이 탭에서 바꿀 금액 <span class="badge-mini">선택 · 적으면 아래 프롬프트에 바로 들어갑니다</span></div>
-          <div class="row">
-            <label for="f-cut">1인 예산 줄이기</label>
-            <input id="f-cut" data-bind="cutBudget" type="text" placeholder="20만원" autocomplete="off">
-            <label for="f-meal">한 끼 예산</label>
-            <input id="f-meal" data-bind="mealBudget" type="text" placeholder="1만 5천원" autocomplete="off">
+          <div class="row2">
+            <div class="cell"><label for="f-cut">1인 예산 줄이기</label><input id="f-cut" data-bind="cutBudget" type="text" placeholder="20만원" autocomplete="off"></div>
+            <div class="cell"><label for="f-meal">한 끼 예산</label><input id="f-meal" data-bind="mealBudget" type="text" placeholder="1만 5천원" autocomplete="off"></div>
           </div>
         </div>
         <div class="promptcard">
