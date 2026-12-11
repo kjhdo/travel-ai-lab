@@ -607,9 +607,184 @@ footer b{color:var(--ink-3);font-weight:700}
   *{transition:none!important;animation:none!important}
   html{scroll-behavior:auto!important}
 }
+
+/* ══════════ 화면 탭 (여행 실습 / AI 5단계 지도) ══════════ */
+.view[hidden]{display:none!important}
+.tabbar{
+  position:sticky;top:0;z-index:70;
+  background:rgba(255,255,255,.93);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.tabbar-in{max-width:1180px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:14px;height:56px}
+.mtabs{display:flex;gap:4px;background:var(--line-2);padding:4px;border-radius:12px;border:1px solid var(--line-3)}
+.mtab{
+  appearance:none;border:0;background:transparent;font-family:inherit;cursor:pointer;
+  font-size:14px;font-weight:800;letter-spacing:-.015em;color:var(--ink-3);
+  padding:0 14px;height:38px;border-radius:9px;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px;transition:background .15s,color .15s,box-shadow .15s;
+}
+.mtab:hover{color:var(--ink)}
+.mtab:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.mtab.is-on{background:#fff;color:var(--brand-strong);box-shadow:0 1px 2px rgba(15,23,42,.10)}
+.mtab .em{font-size:14px;line-height:1}
+.tabbar-note{margin-left:auto;font-size:12px;font-weight:600;color:var(--ink-4);white-space:nowrap}
+/* 탭바가 상단에 고정되므로 기존 진행 바·앵커 위치를 그만큼 내렸습니다 */
+html{scroll-padding-top:136px}
+.strip{top:56px}
+@media(max-width:680px){
+  .tabbar-in{height:52px;padding:0 14px;gap:8px}
+  .mtab{font-size:12.6px;padding:0 10px;height:36px}
+  .mtab .em{display:none}
+  .tabbar-note{display:none}
+  .strip{top:52px}
+  html{scroll-padding-top:128px}
+}
+
+/* ══════════ AI 활용 5단계 지도 탭 ══════════ */
+.lv{background:var(--bg);padding-bottom:60px}
+.lv-hero{position:relative;overflow:hidden;color:#fff;background:#0b1020;padding:40px 0 34px}
+.lv-hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(720px 320px at 10% -12%,rgba(37,99,235,.55),transparent 62%),
+    radial-gradient(680px 300px at 88% -8%,rgba(219,39,119,.30),transparent 62%),
+    radial-gradient(560px 260px at 52% 120%,rgba(234,122,26,.24),transparent 64%),
+    linear-gradient(180deg,#0a0f1e 0%,#0d1426 100%);
+}
+.lv-hero-in{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px}
+.lv-badge{
+  display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:999px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(165,180,252,.42);
+  color:#dfe4ff;font-size:12px;font-weight:800;letter-spacing:.02em;
+}
+.lv-badge i{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#60a5fa,#f472b6);display:block}
+.lv-hero h1{font-size:clamp(23px,3.5vw,34px);font-weight:850;letter-spacing:-.035em;line-height:1.28;margin:14px 0 0;color:#fff;text-wrap:balance}
+.lv-hero h1 .accent{background:linear-gradient(100deg,#93c5fd,#c4b5fd 48%,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lv-sub{margin-top:10px;font-size:14px;font-weight:600;color:#a7b1c8;line-height:1.65;letter-spacing:0}
+.lv-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;font-size:12.5px;font-weight:700;color:#8f9ab4}
+.lv-meta .sep{width:1px;height:11px;background:rgba(255,255,255,.2)}
+.lv-actions{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.lv-btn{
+  display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:10px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+  color:#e8edf9!important;font-size:12.6px;font-weight:750;border-bottom:1px solid rgba(255,255,255,.22)!important;
+  transition:background .15s,border-color .15s;text-decoration:none;
+}
+.lv-btn:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.34)!important}
+.lv-btn.solid{background:#fff;color:#1f2937!important;border-color:#fff!important}
+.lv-btn.solid:hover{background:#eef2ff}
+
+.lv-body{max-width:1180px;margin:0 auto;padding:0 22px}
+.lv-intro{
+  display:flex;gap:12px;align-items:flex-start;margin:22px 0 0;padding:14px 16px;
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--shadow-1);
+  font-size:13.4px;line-height:1.7;color:var(--ink-2);
+}
+.lv-intro b{color:var(--ink)}
+.lv-intro .ic{flex:0 0 auto;font-size:15px;line-height:1.5}
+
+.lv-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:16px;align-items:stretch}
+.lv-card{
+  --c:#2563eb;--soft:#eaf1fe;--deep:#1d4ed8;
+  display:flex;flex-direction:column;min-width:0;
+  background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);
+  border-radius:16px;padding:15px 14px 14px;box-shadow:var(--shadow-1);
+}
+.lv-chead{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.lv-steprow{display:flex;align-items:center;gap:7px}
+.lv-num{width:29px;height:29px;border-radius:9px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:850;font-variant-numeric:tabular-nums}
+.lv-stepword{font-size:12px;font-weight:850;color:var(--c);letter-spacing:.02em}
+.lv-ic{width:29px;height:29px;border-radius:9px;background:var(--soft);color:var(--c);display:grid;place-items:center;flex:0 0 auto}
+.lv-ic svg{width:17px;height:17px;display:block}
+.lv-kind{align-self:flex-start;margin-top:9px;padding:3px 8px;border-radius:7px;background:var(--soft);color:var(--deep);font-size:11px;font-weight:850;letter-spacing:.01em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.lv-card h3{margin:9px 0 0;font-size:17.5px;font-weight:850;letter-spacing:-.028em;line-height:1.28;color:var(--ink)}
+.lv-lbl{display:flex;align-items:center;gap:5px;margin:13px 0 5px;font-size:10.5px;font-weight:850;letter-spacing:.11em;color:var(--ink-4)}
+.lv-lbl::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--c);opacity:.85}
+.lv-sit{font-size:12.8px;line-height:1.62;color:var(--ink-2);font-weight:600;border-left:2px solid var(--soft);padding-left:9px}
+.lv-svc{list-style:none;margin:0;padding:0}
+.lv-svc li{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:6px 0;border-bottom:1px dashed var(--line-2)}
+.lv-svc li:last-child{border-bottom:0;padding-bottom:0}
+.lv-nm{font-size:13.6px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.3}
+.lv-tag{font-size:10px;font-weight:850;padding:2px 6px;border-radius:999px;letter-spacing:.01em;white-space:nowrap;line-height:1.5}
+.lv-tag.free{background:#e8f8f1;color:#047857;border:1px solid #b6e6cf}
+.lv-tag.paid{background:#fef6e4;color:#a16207;border:1px solid #f3e3b8}
+.lv-tag.part{background:#eef0ff;color:#3730a3;border:1px solid #c7cbff}
+.lv-tag.soon{background:#f6f7fa;color:#6b7484;border:1px solid #e2e6ef}
+.lv-nt{width:100%;font-size:11px;font-weight:600;color:var(--ink-3);line-height:1.5;letter-spacing:0}
+.lv-core{margin-top:auto;background:var(--soft);border-left:3px solid var(--c);border-radius:9px;padding:9px 10px;font-size:12.4px;font-weight:700;line-height:1.55;color:#1e2b3d;letter-spacing:-.012em}
+.lv-core .now{display:inline-block;margin-left:3px;padding:1px 6px;border-radius:999px;background:#16a34a;color:#fff;font-size:10.5px;font-weight:850;vertical-align:1px}
+.lv-core .caution{display:block;margin-top:3px;font-size:11px;font-weight:600;color:#9a6a13}
+.lv-meter{display:flex;gap:4px;margin-top:10px}
+.lv-meter i{height:4px;flex:1;border-radius:999px;background:#e6ecf4}
+.lv-meter i.on{background:var(--c)}
+
+/* 단계별 명령어 예시 */
+.lv-ex{margin-top:14px;display:flex;flex-direction:column;gap:7px}
+.lv-ex-h{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:850;letter-spacing:.1em;color:var(--ink-4);margin-bottom:1px}
+.lv-ex-h::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--c);opacity:.85}
+.lv-ex-q{position:relative;background:#fafbfd;border:1px solid var(--line);border-radius:10px;padding:9px 38px 9px 10px;font-size:12.5px;line-height:1.6;color:var(--ink-2);font-weight:600;letter-spacing:-.01em}
+.lv-ex-q q{quotes:"\201C" "\201D"}
+.lv-cp{
+  position:absolute;top:6px;right:6px;appearance:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 7px;border-radius:7px;
+  border:1px solid var(--line-3);background:#fff;color:var(--ink-3);
+  font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:0;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.lv-cp:hover{background:var(--brand-soft);color:var(--brand-strong);border-color:var(--brand-mid)}
+.lv-cp.copied{background:#e8f8f1;color:#047857;border-color:#b6e6cf}
+.lv-cp svg{width:11px;height:11px;display:block}
+
+.lv-tip{
+  display:flex;gap:12px;align-items:center;margin-top:18px;padding:16px 18px;border-radius:var(--r-m);
+  background:linear-gradient(96deg,#0e2f4f,#123e63 58%,#17466e);color:#eaf3fb;
+  font-size:13.6px;font-weight:600;line-height:1.65;letter-spacing:-.012em;box-shadow:0 14px 30px -22px rgba(11,38,64,.65);
+}
+.lv-tip .bulb{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:rgba(250,204,21,.16);display:grid;place-items:center;color:#facc15}
+.lv-tip b{color:#fff;font-weight:850}
+.lv-tip .hl{color:#fde68a;font-weight:850;white-space:nowrap}
+.lv-tip>span:last-child{flex:1 1 auto;min-width:0;text-wrap:pretty}
+.lv-foot{margin-top:26px;font-size:11.6px;color:var(--ink-4);text-align:center;line-height:1.7}
+
+@media(max-width:1080px){
+  .lv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .lv-card h3{font-size:18.5px}
+  .lv-nm{font-size:14.6px}
+  .lv-sit{font-size:13.6px}
+  .lv-core{font-size:13.2px}
+}
+@media(max-width:680px){
+  .lv-hero{padding:28px 0 24px}
+  .lv-body,.lv-hero-in{padding:0 14px}
+  .lv-actions{margin-left:0;margin-top:14px;width:100%}
+  .lv-btn{flex:1 1 auto;justify-content:center;height:38px}
+  .lv-grid{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+  .lv-card{padding:14px 14px 13px}
+  .lv-card h3{font-size:19px}
+  .lv-intro{font-size:13px;padding:13px 14px}
+  .lv-tip{font-size:13px;padding:14px}
+  .lv-ex-q{font-size:13px;padding:10px 42px 10px 11px}
+  .lv-cp{height:26px;font-size:11px}
+}
+@media(max-width:1080px) and (min-width:681px){
+  .lv-ex-q{font-size:12.4px}
+}
 </style>
 </head>
 <body>
+
+<nav class="tabbar" aria-label="자료 화면 전환">
+  <div class="tabbar-in">
+    <div class="mtabs" role="tablist" aria-label="자료 화면">
+      <button class="mtab is-on" type="button" role="tab" id="tab-practice" data-view="practice" aria-controls="view-practice" aria-selected="true"><span class="em" aria-hidden="true">🧭</span>여행 AI 실습</button>
+      <button class="mtab" type="button" role="tab" id="tab-levels" data-view="levels" aria-controls="view-levels" aria-selected="false" tabindex="-1"><span class="em" aria-hidden="true">🪜</span>AI 활용 5단계 지도</button>
+    </div>
+    <span class="tabbar-note">숭의여대 평생교육원 · 2026. 12. 12.(토)</span>
+  </div>
+</nav>
+
+<div class="view" id="view-practice" role="tabpanel" aria-labelledby="tab-practice">
 
 <header class="hero">
   <div class="wrap hero-in">
@@ -1074,6 +1249,249 @@ footer b{color:var(--ink-3);font-weight:700}
     2026. 12. 12.(토) 실습 자료 · ChatGPT 무료버전(웹) 기준
   </div>
 </footer>
+
+</div><!-- /view-practice -->
+
+<!-- ══════════════════ AI 활용 5단계 지도 ══════════════════ -->
+<div class="view" id="view-levels" role="tabpanel" aria-labelledby="tab-levels" hidden>
+<div class="lv">
+
+  <div class="lv-hero">
+    <div class="lv-hero-in">
+      <span class="lv-badge"><i aria-hidden="true"></i>AI 활용 5단계 지도</span>
+      <h1>AI, <span class="accent">어디까지</span> 내 대신 일할 수 있을까?</h1>
+      <p class="lv-sub">질문·코드화부터 PC·웹·스마트폰 직접 제어까지 한눈에 보기</p>
+      <div class="lv-meta">
+        <span>2026. 12. 기준</span><span class="sep" aria-hidden="true"></span><span>서비스별 무료 / 유료 표기</span>
+        <div class="lv-actions">
+          <a class="lv-btn" href="ai-agent-levels-slide.png" target="_blank" rel="noopener">🖼 슬라이드 PNG 크게 보기</a>
+          <a class="lv-btn solid" href="ai-agent-levels-slide.pdf" download="AI활용-5단계-지도.pdf">⬇ PDF 내려받기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lv-body">
+    <div class="lv-intro"><span class="ic" aria-hidden="true">🧭</span><span>같은 AI라도 <b>어디까지 맡기느냐</b>에 따라 필요한 서비스가 달라집니다. <b>오늘 실습은 1단계만</b> 씁니다 — 나머지 네 단계는 “이런 것까지 된다”를 보여 주는 지도로 봐 주세요.</span></div>
+
+    <div class="lv-grid">
+
+      <!-- 1단계 -->
+      <article class="lv-card" style="--c:#2563EB;--soft:#EAF1FE;--deep:#1D4ED8">
+        <div class="lv-chead">
+          <div class="lv-steprow"><span class="lv-num">1</span><span class="lv-stepword">1단계</span></div>
+          <span class="lv-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-2.9-.4L4 21l1.5-4.1A8.3 8.3 0 0 1 3 11.5a8.4 8.4 0 0 1 9-8.4 8.4 8.4 0 0 1 9 8.4z"/><path d="M8.5 11.5h7"/></svg></span>
+        </div>
+        <span class="lv-kind">채팅형 AI</span>
+        <h3>묻고 답하기</h3>
+        <div class="lv-lbl">상황</div>
+        <p class="lv-sit">“궁금한 걸 찾고, 자료를 요약·작성하고 싶어”</p>
+        <div class="lv-lbl">대표 서비스</div>
+        <ul class="lv-svc">
+          <li><span class="lv-nm">ChatGPT</span><span class="lv-tag free">무료</span><span class="lv-nt">웹·앱</span></li>
+          <li><span class="lv-nm">Gemini</span><span class="lv-tag free">무료</span><span class="lv-nt">웹·앱</span></li>
+          <li><span class="lv-nm">Claude</span><span class="lv-tag free">무료</span><span class="lv-nt">웹·데스크톱·앱</span></li>
+          <li><span class="lv-nm">Perplexity</span><span class="lv-tag free">무료</span><span class="lv-nt">검색 특화</span></li>
+        </ul>
+        <div class="lv-core">웹 검색·문서 초안·간단한 HTML 1장<span class="now">오늘 실습</span></div>
+        <div class="lv-meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <div class="lv-ex">
+          <div class="lv-ex-h">이렇게 시켜보세요</div>
+          <div class="lv-ex-q"><q>다음 주 2박 3일 오사카 여행 가는데, 비 올 때 실내 대안까지 넣어서 일정표 짜줘.</q><button class="lv-cp" type="button" data-copy="다음 주 2박 3일 오사카 여행 가는데, 비 올 때 실내 대안까지 넣어서 일정표 짜줘." aria-label="예시 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>복사</span></button></div>
+          <div class="lv-ex-q"><q>이 자료 핵심 3줄로 요약하고, 5분 발표용 목차랑 대본 초안 잡아줘.</q><button class="lv-cp" type="button" data-copy="이 자료 핵심 3줄로 요약하고, 5분 발표용 목차랑 대본 초안 잡아줘." aria-label="예시 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>복사</span></button></div>
+        </div>
+      </article>
+
+      <!-- 2단계 -->
+      <article class="lv-card" style="--c:#6D5AE6;--soft:#EFEDFD;--deep:#5B46D6">
+        <div class="lv-chead">
+          <div class="lv-steprow"><span class="lv-num">2</span><span class="lv-stepword">2단계</span></div>
+          <span class="lv-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8 4.5 12l4 4"/><path d="m15.5 8 4 4-4 4"/><path d="M13.5 5.5 10.5 18.5"/></svg></span>
+        </div>
+        <span class="lv-kind">코딩 에이전트</span>
+        <h3>작업 코드화·재실행</h3>
+        <div class="lv-lbl">상황</div>
+        <p class="lv-sit">“내가 하려는 작업을 코드로 만들어 쉽게 다시 실행하고 싶어”</p>
+        <div class="lv-lbl">대표 서비스</div>
+        <ul class="lv-svc">
+          <li><span class="lv-nm">Codex</span><span class="lv-tag part">무료 제한</span><span class="lv-nt">OpenAI · Plus부터 유료</span></li>
+          <li><span class="lv-nm">Claude Code</span><span class="lv-tag paid">유료</span><span class="lv-nt">Pro 이상</span></li>
+          <li><span class="lv-nm">Gemini CLI</span><span class="lv-tag free">무료</span><span class="lv-nt">사용량 제한</span></li>
+        </ul>
+        <div class="lv-core">반복 업무 코드화·재실행 및 나만의 앱(웹/모바일) 제작·배포</div>
+        <div class="lv-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="lv-ex">
+          <div class="lv-ex-h">이렇게 시켜보세요</div>
+          <div class="lv-ex-q"><q>다운로드 폴더에 섞여 있는 PDF·사진·엑셀을 파일 종류별로 자동 분류하는 스크립트 짜서 실행해줘.</q><button class="lv-cp" type="button" data-copy="다운로드 폴더에 섞여 있는 PDF·사진·엑셀을 파일 종류별로 자동 분류하는 스크립트 짜서 실행해줘." aria-label="예시 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>복사</span></button></div>
+          <div class="lv-ex-q"><q>내 시간표랑 과제 마감일을 체크할 수 있는 나만의 웹앱을 만들어서 바로 쓸 수 있게 배포해줘.</q><button class="lv-cp" type="button" data-copy="내 시간표랑 과제 마감일을 체크할 수 있는 나만의 웹앱을 만들어서 바로 쓸 수 있게 배포해줘." aria-label="예시 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>복사</span></button></div>
+        </div>
+      </article>
+
+      <!-- 3단계 -->
+      <article class="lv-card" style="--c:#0E9488;--soft:#E4F5F3;--deep:#0B7C72">
+        <div class="lv-chead">
+          <div class="lv-steprow"><span class="lv-num">3</span><span class="lv-stepword">3단계</span></div>
+          <span class="lv-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M9 20.5h6"/><path d="M12 16.5v4"/></svg></span>
+        </div>
+        <span class="lv-kind">데스크톱 에이전트</span>
+        <h3>내 PC 직접 작업</h3>
+        <div class="lv-lbl">상황</div>
+        <p class="lv-sit">“내 컴퓨터 파일 정리나 프로그램 문제를 해결하고 싶어”</p>
+        <div class="lv-lbl">대표 서비스</div>
+        <ul class="lv-svc">
+          <li><span class="lv-nm">ChatGPT Desktop</span><span class="lv-tag part">무료 제한</span><span class="lv-nt">Work 로컬 · Plus부터 유료</span></li>
+          <li><span class="lv-nm">Claude Desktop</span><span class="lv-tag paid">유료</span><span class="lv-nt">Cowork·Computer Use · Pro</span></li>
+        </ul>
+        <div class="lv-core">내 PC 폴더·앱을 직접 열어 작업하고 오류까지 해결</div>
+        <div class="lv-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        <div class="lv-ex">
+          <div class="lv-ex-h">이렇게 시켜보세요</div>
+          <div class="lv-ex-q"><q>바탕화면에 있는 영수증 사진들 열어서 날짜·가게명·금액을 읽고 엑셀 표 하나로 정리해줘.</q><button class="lv-cp" type="button" data-copy="바탕화면에 있는 영수증 사진들 열어서 날짜·가게명·금액을 읽고 엑셀 표 하나로 정리해줘." aria-label="예시 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>복사</span></button></div>
+          <div class="lv-ex-q"><q>방금 설치한 프로그램이 오류 뜨면서 실행이 안 되는데, 화면 보고 원인 찾아서 고쳐줘.</q><button class="lv-cp" type="button" data-copy="방금 설치한 프로그램이 오류 뜨면서 실행이 안 되는데, 화면 보고 원인 찾아서 고쳐줘." aria-label="예시 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>복사</span></button></div>
+        </div>
+      </article>
+
+      <!-- 4단계 -->
+      <article class="lv-card" style="--c:#E0526B;--soft:#FDEBEF;--deep:#C63A52">
+        <div class="lv-chead">
+          <div class="lv-steprow"><span class="lv-num">4</span><span class="lv-stepword">4단계</span></div>
+          <span class="lv-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.2"/><path d="M2.5 8.5h19"/><circle cx="5.6" cy="6.3" r=".9" fill="currentColor" stroke="none"/><circle cx="8.2" cy="6.3" r=".9" fill="currentColor" stroke="none"/><path d="M8 13h8M8 16.3h5"/></svg></span>
+        </div>
+        <span class="lv-kind">웹·계정 대행</span>
+        <h3>웹·클라우드 비서</h3>
+        <div class="lv-lbl">상황</div>
+        <p class="lv-sit">“인터넷 사이트에 로그인해 주면 스스로 눌러가며 예매·조회를 대신 해”</p>
+        <div class="lv-lbl">대표 서비스</div>
+        <ul class="lv-svc">
+          <li><span class="lv-nm">ChatGPT Work</span><span class="lv-tag paid">유료</span><span class="lv-nt">클라우드 브라우저 · Plus부터</span></li>
+          <li><span class="lv-nm">Claude Duet</span><span class="lv-tag paid">유료</span><span class="lv-nt">Pro·Max·Ultra·Team</span></li>
+          <li><span class="lv-nm">피클</span><span class="lv-tag part">국내</span><span class="lv-nt">한국형 생활 비서</span></li>
+          <li><span class="lv-nm">메타 뮤즈 (Muse)</span><span class="lv-tag free">무료</span><span class="lv-nt">2026. 12. 10. 한국 출시</span></li>
+          <li><span class="lv-nm">네이버 버드</span><span class="lv-tag soon">출시 예정</span><span class="lv-nt">연내 출시 목표</span></li>
+        </ul>
+        <div class="lv-core">클라우드 브라우저·계정 연동으로 대신 처리<span class="caution">일부 사이트는 보안 차단에 유의</span></div>
+        <div class="lv-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+        <div class="lv-ex">
+          <div class="lv-ex-h">이렇게 시켜보세요</div>
+          <div class="lv-ex-q"><q>매일 아침 내 메일함에서 광고는 정리하고, 오늘 꼭 봐야 할 일정·공지만 요약해서 알려줘.</q><button class="lv-cp" type="button" data-copy="매일 아침 내 메일함에서 광고는 정리하고, 오늘 꼭 봐야 할 일정·공지만 요약해서 알려줘." aria-label="예시 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>복사</span></button></div>
+          <div class="lv-ex-q"><q>다음 달 제주도 왕복 항공권 가격 확인해서 제일 저렴한 편으로 예매 직전 단계까지 잡아줘.</q><button class="lv-cp" type="button" data-copy="다음 달 제주도 왕복 항공권 가격 확인해서 제일 저렴한 편으로 예매 직전 단계까지 잡아줘." aria-label="예시 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>복사</span></button></div>
+        </div>
+      </article>
+
+      <!-- 5단계 -->
+      <article class="lv-card" style="--c:#EA7A1A;--soft:#FEF1E3;--deep:#C4610C">
+        <div class="lv-chead">
+          <div class="lv-steprow"><span class="lv-num">5</span><span class="lv-stepword">5단계</span></div>
+          <span class="lv-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 5.2h3"/><circle cx="12" cy="18.2" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+        </div>
+        <span class="lv-kind">모바일 유즈 에이전트</span>
+        <h3>내 폰 직접 제어</h3>
+        <div class="lv-lbl">상황</div>
+        <p class="lv-sit">“모바일 폰 화면을 직접 눌러가며 앱을 컨트롤해 일을 해”</p>
+        <div class="lv-lbl">대표 서비스</div>
+        <ul class="lv-svc">
+          <li><span class="lv-nm">클릭 (Click)</span><span class="lv-tag free">무료</span><span class="lv-nt">메멘토AI · 안드로이드 베타</span></li>
+        </ul>
+        <div class="lv-core">폰에 로그인된 앱을 직접 터치해 실행하고, 별도 계정 정보는 저장하지 않음</div>
+        <div class="lv-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <div class="lv-ex">
+          <div class="lv-ex-h">이렇게 시켜보세요</div>
+          <div class="lv-ex-q"><q>카카오 T 열어서 지금 위치에서 학교 정문까지 택시 호출 화면 띄워줘.</q><button class="lv-cp" type="button" data-copy="카카오 T 열어서 지금 위치에서 학교 정문까지 택시 호출 화면 띄워줘." aria-label="예시 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>복사</span></button></div>
+          <div class="lv-ex-q"><q>배달앱에서 자주 시키던 카페 아메리카노 2잔 장바구니에 담아줘. 최종 결제는 내가 누를게.</q><button class="lv-cp" type="button" data-copy="배달앱에서 자주 시키던 카페 아메리카노 2잔 장바구니에 담아줘. 최종 결제는 내가 누를게." aria-label="예시 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>복사</span></button></div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="lv-tip">
+      <span class="bulb" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.6V16h5.6v-.6c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3z"/></svg></span>
+      <span><b>핵심 포인트</b> · 1→5단계로 갈수록 편리하지만, 금전 결제·삭제·외부 발송은 반드시 <span class="hl">‘내 최종 승인’을</span> 거치도록 확인하세요.</span>
+    </div>
+
+    <p class="lv-foot">무료/유료 구분은 2026년 12월 12일 기준 공식 안내를 확인해 정리했습니다. 서비스 사양과 요금제는 자주 바뀌니, 가입 전에 각 서비스의 요금 페이지를 다시 확인하세요.</p>
+  </div>
+
+</div>
+</div><!-- /view-levels -->
+
+<script>
+(function () {
+  "use strict";
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".mtab"));
+  var views = { practice: document.getElementById("view-practice"), levels: document.getElementById("view-levels") };
+  if (!tabs.length || !views.practice || !views.levels) { return; }
+
+  function show(name, updateHash) {
+    if (!views[name]) { return; }
+    tabs.forEach(function (t) {
+      var on = t.dataset.view === name;
+      t.classList.toggle("is-on", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+    });
+    Object.keys(views).forEach(function (k) {
+      if (k === name) { views[k].removeAttribute("hidden"); }
+      else { views[k].setAttribute("hidden", ""); }
+    });
+    if (updateHash) {
+      try {
+        if (name === "levels") { history.replaceState(null, "", "#levels"); }
+        else { history.replaceState(null, "", location.pathname + location.search); }
+      } catch (e) { /* 무시 */ }
+    }
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { show(t.dataset.view, true); });
+    t.addEventListener("keydown", function (ev) {
+      if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") { return; }
+      ev.preventDefault();
+      var i = tabs.indexOf(t);
+      var next = tabs[(i + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus();
+      show(next.dataset.view, true);
+    });
+  });
+
+  if (location.hash === "#levels" || location.hash === "#agent-levels") { show("levels", false); }
+
+  /* ── 단계별 예시 문장 원클릭 복사 ── */
+  function fbCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:-1000px;left:0;opacity:0";
+    document.body.appendChild(ta);
+    var ok = false;
+    try { ta.select(); ta.setSelectionRange(0, text.length); ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".lv-cp"), function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy") || "";
+      if (!text) { return; }
+      var label = btn.querySelector("span");
+      var done = function (ok) {
+        btn.classList.toggle("copied", ok);
+        if (label) { label.textContent = ok ? "복사됨" : "실패"; }
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () {
+          btn.classList.remove("copied");
+          if (label) { label.textContent = "복사"; }
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(fbCopy(text)); });
+      } else {
+        done(fbCopy(text));
+      }
+    });
+  });
+})();
+</script>
 
 <script>
 (function () {
