@@ -706,12 +706,12 @@ footer b{color:var(--ink-3);font-weight:700}
 
       <div class="loginbox" role="note">
         <span class="ic" aria-hidden="true">🔑</span>
-        <div><span class="tt">반드시 ChatGPT 무료 계정으로 로그인한 뒤 시작하세요</span>준비는 5분뿐이라 <b>수업 전에 미리 가입·로그인해 두는 것을 권합니다</b> — 여기서 신규 가입까지 하면 5분으로는 부족합니다. 로그인하지 않고 진행하면 <b>4번째 질문 무렵 로그인 팝업</b>이 뜨고, Step 5 코드 블록에는 <b>미리보기 버튼이 아예 보이지 않습니다</b>(줄 바꿈·코드 복사만 보임 — 저장은 코드 복사로 하면 됩니다).</div>
+        <div><span class="tt">반드시 ChatGPT 무료 계정으로 로그인한 뒤 시작하세요</span>준비는 5분뿐이라 <b>수업 전에 미리 가입·로그인해 두는 것을 권합니다</b> — 여기서 신규 가입까지 하면 5분으로는 부족합니다. 로그인하지 않고 진행하면 <b>4번째 질문 무렵 로그인 팝업</b>이 뜨고, Step 5 코드 블록에는 <b>미리보기 버튼이 아예 보이지 않습니다</b>(줄 바꿈·코드 복사만 보임). 이때는 Step 5 하단의 <b>프롬프트 5-파일 받기</b>로 파일(travel.html)만 받으면 됩니다.</div>
       </div>
 
       <h3 class="h3"><span class="dot"></span> 무료버전에서 꼭 지킬 3가지</h3>
       <ul class="warn">
-        <li><span class="num">1</span><span><span class="tt">대화창은 처음부터 끝까지 하나만</span>Step 1~5는 모두 <b>같은 대화</b>에서 이어서 합니다. 새 대화를 열면 AI가 앞에서 고른 동네·일정 내용을 잊습니다. 무료버전은 사용량 제한이 있으니 이 순서대로 <b>다섯 번의 질문</b> 안에 끝내세요.</span></li>
+        <li><span class="num">1</span><span><span class="tt">대화창은 처음부터 끝까지 하나만</span>Step 1~5는 모두 <b>같은 대화</b>에서 이어서 합니다. 새 대화를 열면 AI가 앞에서 고른 동네·일정 내용을 잊습니다. 무료버전은 사용량 제한이 있으니 이 순서대로 <b>여섯 번의 질문</b>(Step 1~5 + 파일 받기 1번) 안에 끝내세요.</span></li>
         <li><span class="num">2</span><span><span class="tt">웹앱은 "HTML 파일 1개"로 부탁</span>인터넷에서 코드나 폰트·이미지를 빌려오는 방식(CDN 등)이 섞이면, 미리보기에서는 되는데 저장한 파일은 하얗게 나옵니다. Step 5 프롬프트에 이 조건이 이미 들어 있으니 그대로 쓰시면 됩니다.</span></li>
         <li><span class="num">3</span><span><span class="tt">숙박·교통 요금은 링크로 교차 확인</span>AI가 주는 1박 가격대·교통 요금은 조회 시점의 참고값이고 실제 가격은 수시로 바뀝니다. 함께 받은 공식 안내 링크를 눌러 확인하세요. 링크가 안 열리면 동네·교통편 이름으로 직접 검색합니다.</span></li>
       </ul>
@@ -931,7 +931,7 @@ footer b{color:var(--ink-3);font-weight:700}
       </div>
     </div>
     <div class="step-body">
-      <p class="lead">Step 2의 일정표와 Step 3의 날씨·옷차림 팁을 앱으로 바꿉니다. 응답이 오래 걸리는 단계이니, 기다리는 동안 Step 6의 폰으로 옮기는 방법을 미리 읽어 두세요.</p>
+      <p class="lead">Step 2의 일정표와 Step 3의 날씨·옷차림 팁을 앱으로 바꿉니다. <b>코드는 이 단계에서 딱 한 번만</b> 생성되고, 6단계로 넘어가기 전에 <b>travel.html 파일 하나로 통째로</b> 내려받습니다. 응답이 오래 걸리는 단계이니, 기다리는 동안 Step 6의 폰으로 옮기는 방법을 미리 읽어 두세요.</p>
 
       <div class="promptcard">
         <div class="ptool"><span class="plabel">프롬프트 5<span class="hint">그대로 복사</span></span><button class="copy" type="button">복사</button></div>
@@ -951,22 +951,22 @@ footer b{color:var(--ink-3);font-weight:700}
       <h3 class="h3"><span class="dot"></span> 앱 확인과 파일 저장 <span style="font-weight:600;font-size:12.5px;color:var(--ink-4);letter-spacing:0">(2026년 현재 한국어 화면 기준)</span></h3>
       <p class="uien">(영문 화면에서는 <b>Preview</b> / <b>Copy code</b> / <b>Wrap lines</b>)</p>
       <div class="how">
-        <div class="it alt"><span class="sn">1</span><span><span class="tt">기본 경로 — 코드 복사 → 메모장 → travel.html</span><span class="dd">코드 블록의 <kbd>코드 복사</kbd> → PC의 <b>메모장</b>에 붙여넣기 → 파일 → <b>다른 이름으로 저장</b> → 이름 <kbd>travel.html</kbd>, 형식 <b>'모든 파일'</b>, 인코딩 <b>'UTF-8'</b> → 더블클릭하면 브라우저에서 열립니다. <b>로그인 여부·환경과 상관없이 항상 되는 방법</b>입니다.</span></span></div>
-        <div class="it"><span class="sn">2</span><span><span class="tt">미리보기 — 버튼이 보일 때만 쓰는 보조 수단</span><span class="dd">코드 블록 오른쪽 위에 <kbd>미리보기</kbd> 버튼이 <b>보이면</b> 눌러 채팅 안에서 바로 실행해 볼 수 있습니다(전체 화면 아이콘, 코드 수정 즉시 반영). 다만 <b>로그인하지 않으면 이 버튼 자체가 나타나지 않고</b> <kbd>줄 바꿈</kbd>·<kbd>코드 복사</kbd>만 보입니다. 로그인한 무료 계정도 화면·환경에 따라 버튼이 없을 수 있으니, 없으면 위 기본 경로로 저장하세요.</span></span></div>
-        <div class="it"><span class="sn">3</span><span><span class="tt">참고</span><span class="dd">ChatGPT의 캔버스(Canvas)는 2026년 5월에 종료되어, 지금은 <b>코드 블록의 미리보기 + 코드 복사</b>가 표준입니다. 코드 블록에는 '다운로드' 버튼이 없습니다.</span></span></div>
+        <div class="it alt"><span class="sn">1</span><span><span class="tt">기본 경로 — 파일로 바로 다운로드</span><span class="dd">아래 <kbd>프롬프트 5-파일 받기</kbd>를 그대로 붙여넣으면, 코드를 다시 출력하지 않고 <kbd>travel.html</kbd> <b>다운로드 링크</b>만 만들어 줍니다. 링크를 누르면 파일이 한 번에 저장됩니다 — <b>코드를 다시 기다릴 필요 없이 파일만 통으로 내려받습니다.</b></span></span></div>
+        <div class="it"><span class="sn">2</span><span><span class="tt">미리보기 — 보일 때만</span><span class="dd">코드가 나온 직후, 코드 블록 오른쪽 위에 <kbd>미리보기</kbd> 버튼이 <b>보이면</b> 눌러 채팅 안에서 바로 화면을 확인해 볼 수 있습니다(전체 화면 아이콘). <b>로그인하지 않으면 이 버튼은 나타나지 않습니다</b> — 없어도 1번 파일 받기에는 지장이 없습니다.</span></span></div>
+        <div class="it"><span class="sn">3</span><span><span class="tt">다운로드가 안 될 때만(백업)</span><span class="dd">혹시 무료 한도·비로그인 등으로 파일 다운로드 링크가 안 나오면, 그때만 코드 블록의 <kbd>코드 복사</kbd> → PC <b>메모장</b>에 붙여넣기 → 파일 → <b>다른 이름으로 저장</b> → 이름 <kbd>travel.html</kbd>, 형식 <b>'모든 파일'</b>, 인코딩 <b>'UTF-8'</b>로 저장합니다.</span></span></div>
       </div>
 
-      <div class="point warnred"><span class="ic" aria-hidden="true">⚠️</span><span><b>미리보기 버튼이 안 보인다면</b> — 원래 그런 화면·환경일 수 있으니 그냥 <b>코드 복사</b>로 저장하면 됩니다. 코드가 HTML로 인식되지 않은 것 같을 때만 아래 프롬프트를 한 번 붙여넣으세요.</span></div>
+      <div class="point warnred"><span class="ic" aria-hidden="true">⚠️</span><span><b>6단계로 넘어가기 전에 — 코드는 다시 받지 마세요</b> — Step 5의 코드는 위에서 <b>딱 한 번</b> 나왔습니다. 코드를 다시 출력하게 하면 시간도, 무료 한도도 두 배로 듭니다. 아래 <b>프롬프트 5-파일 받기</b>를 한 번만 붙여넣어 <b>파일만 통째로</b> 받으세요.</span></div>
 
       <div class="promptcard">
-        <div class="ptool"><span class="plabel">프롬프트 5-보조<span class="hint">미리보기 버튼이 안 보이고 코드가 HTML로 인식되지 않을 때만</span></span><button class="copy" type="button">복사</button></div>
-<pre class="prompt">HTML 코드 블록으로 다시 보여줘. 미리보기(Preview)가 되는 형태로.</pre>
+        <div class="ptool"><span class="plabel">프롬프트 5-파일 받기<span class="hint">코드를 다시 출력하지 않고 html 파일로 다운로드만 받기</span></span><button class="copy" type="button">복사</button></div>
+<pre class="prompt">방금 만든 코드를 다시 출력하지 말고, 바로 다운로드할 수 있는 travel.html 파일로 만들어줘.</pre>
       </div>
 
       <label class="checkrow">
         <input type="checkbox" data-step="5">
         <span class="box" aria-hidden="true"></span>
-        <span class="txt">Step 5 완료<small>travel.html로 저장해서 브라우저에서 열어 봤어요</small></span>
+        <span class="txt">Step 5 완료<small>travel.html 파일을 다운로드했어요</small></span>
       </label>
     </div>
   </article>
@@ -981,14 +981,15 @@ footer b{color:var(--ink-3);font-weight:700}
       </div>
     </div>
     <div class="step-body">
+      <p class="lead">Step 5에서 받은 <kbd>travel.html</kbd> 파일 <b>하나만</b> 있으면 됩니다. 그 파일을 <a href="https://app.netlify.com/drop" target="_blank" rel="noopener"><b>app.netlify.com/drop</b></a>에 <b>그대로 끌어다 놓으면</b>, 바로 내 웹 사이트 주소(<b>https://….netlify.app</b>)가 만들어집니다. 가입도, 설치도, 코드 복사도 필요 없습니다.</p>
       <div class="ways">
-        <div class="way">
-          <span class="key">A</span>
-          <div><div class="tt">카톡 '나에게 보내기'</div><div class="dd">PC 카톡의 '나와의 채팅'에 <kbd>travel.html</kbd> 파일을 끌어다 보내고, 폰 카톡에서 그 파일을 엽니다. 간단하지만 아이폰은 미리보기가 안 열릴 수 있으니 B를 권합니다.</div></div>
-        </div>
         <div class="way best">
           <span class="key">B</span>
-          <div><div class="tt">Netlify Drop <span class="tag">추천</span></div><div class="dd"><a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a> 접속 → <kbd>travel.html</kbd>을 화면에 끌어다 놓기 → 나온 주소(<b>https://….netlify.app</b>)를 폰 브라우저에 입력 → 공유 → <b>홈 화면에 추가</b>. 계정 없이 배포되며, 주소는 공개되니 실제 개인정보는 넣지 마세요.</div></div>
+          <div><div class="tt">Netlify Drop <span class="tag">추천 · 가장 간단</span></div><div class="dd"><a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a> 접속 → Step 5에서 방금 내려받은 <kbd>travel.html</kbd>을 브라우저 화면에 <b>끌어다 놓기</b> → 몇 초 뒤 나온 주소(<b>https://….netlify.app</b>)를 폰 브라우저에 입력 → 공유 → <b>홈 화면에 추가</b>. 계정 없이 배포되며, 주소는 공개되니 실제 개인정보는 넣지 마세요.</div></div>
+        </div>
+        <div class="way">
+          <span class="key">A</span>
+          <div><div class="tt">카톡 '나에게 보내기'</div><div class="dd">PC 카톡의 '나와의 채팅'에 <kbd>travel.html</kbd> 파일을 끌어다 보내고, 폰 카톡에서 그 파일을 엽니다. 간단하지만 아이폰은 미리보기가 안 열릴 수 있으니 Netlify Drop을 권합니다.</div></div>
         </div>
         <div class="way">
           <span class="key">C</span>
@@ -1036,14 +1037,14 @@ footer b{color:var(--ink-3);font-weight:700}
 (웹에서 바로 열어볼 수 있게 외부 파일·CDN 없이 HTML 파일 1개로 만들어줘.)</pre>
       </div>
 
-      <div class="point"><span class="ic" aria-hidden="true">💡</span><span><b>결과 확인</b> — 나온 코드는 Step 5와 똑같이 <b>코드 복사 → 메모장 → html 파일</b>로 저장해 폰에서 열어 보면 됩니다. 코드가 잘리거나 화면이 비어 나오면 <b>"전체 코드를 HTML 코드 블록 하나로 다시 보여줘"</b>라고 한 번만 부탁하세요.</span></div>
+      <div class="point"><span class="ic" aria-hidden="true">💡</span><span><b>결과 확인</b> — 나온 코드는 Step 5와 똑같이 <b>"바로 다운로드할 수 있는 html 파일로 만들어줘"</b>로 파일로 받아, <b>Netlify Drop</b>에 끌어다 놓으면 폰에서 열 수 있습니다. 화면이 비어 나오면 <b>"오류 난 부분만 고쳐서 다시 파일로 만들어줘"</b>라고 한 번만 부탁하세요.</span></div>
 
       <h3 class="h3"><span class="dot"></span> 막혔을 때 — 당황하지 말고 이 네 줄</h3>
       <div class="faq">
         <div class="faq-head"><span>증상</span><span>이렇게 하세요</span></div>
-        <div class="faq-row"><div class="faq-q">"무료 사용 한도에 도달했어요"</div><div class="faq-a">잠시 기다리거나, 이미 받은 코드를 복사해 저장해 두고 옆 사람과 함께 진행하세요. 선생님께 알려 주세요.</div></div>
-        <div class="faq-row"><div class="faq-q">코드가 중간에 잘려서 나와요</div><div class="faq-a">"코드가 잘렸어. 잘린 부분부터 이어서 보여줘."</div></div>
-        <div class="faq-row"><div class="faq-q">미리보기가 하얗게만 나와요</div><div class="faq-a">"미리보기가 하얗게 나와. 오류 난 부분만 고쳐서 전체 코드를 다시 보여줘."</div></div>
+        <div class="faq-row"><div class="faq-q">"무료 사용 한도에 도달했어요"</div><div class="faq-a">잠시 기다린 뒤 이어서 하거나, 이미 받은 <kbd>travel.html</kbd> 파일로 옆 사람과 함께 진행하세요. 선생님께 알려 주세요.</div></div>
+        <div class="faq-row"><div class="faq-q">코드가 중간에 잘려서 나와요</div><div class="faq-a">"코드가 잘렸어. 잘린 부분부터 이어서 보여줘." → 완성되면 "바로 다운로드할 수 있는 travel.html 파일로 만들어줘."</div></div>
+        <div class="faq-row"><div class="faq-q">미리보기가 하얗게만 나와요</div><div class="faq-a">"미리보기가 하얗게 나와. 오류 난 부분만 고쳐서 다시 파일로 만들어줘."</div></div>
         <div class="faq-row"><div class="faq-q">교통·장소 링크가 안 열려요</div><div class="faq-a">동네 이름이나 교통편 이름으로 직접 검색하세요. AI가 링크를 그럴듯하게 만들기도 합니다.</div></div>
       </div>
 
