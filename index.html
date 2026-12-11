@@ -3,280 +3,626 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#12639e">
+<meta name="theme-color" content="#0b1020">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <meta name="description" content="숭의여대 평생교육원 도서관정보시스템론 2026.12.12.(토) 실습 — ChatGPT 무료버전으로 숙소 동네·공항 이동 비교, 일정표 만들기, 폰에서 열리는 여행 웹앱 만들기까지 60분 따라하기">
 <title>ChatGPT 무료버전으로 여행 준비 &amp; 나만의 여행 웹앱 만들기 | 12/12 실습</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --ink:#16232e; --ink2:#41525f; --ink3:#6d7d89;
-  --line:#e2e8ef; --bg:#f4f7fb; --card:#ffffff;
-  --accent:#12639e; --accent2:#1f86c9; --accentsoft:#e8f3fb;
-  --gold:#f0a500; --done:#13875a; --donesoft:#e7f7ef;
-  --shadow:0 1px 2px rgba(16,40,60,.05), 0 10px 26px rgba(16,40,60,.06);
-  --radius:16px;
-  --mono:ui-monospace,SFMono-Regular,"D2Coding","NanumGothicCoding",Menlo,Consolas,"Liberation Mono",monospace;
+  /* color */
+  --ink:#0f172a; --ink-2:#3d4759; --ink-3:#6b7484; --ink-4:#98a1b0;
+  --line:#e6e9f0; --line-2:#eef0f5; --line-3:#dfe3ec;
+  --bg:#f5f6f9; --surface:#ffffff; --surface-2:#fafbfd;
+  --brand:#4f46e5; --brand-strong:#4338ca; --brand-ink:#3730a3;
+  --brand-soft:#eef0ff; --brand-mid:#c7cbff;
+  --sky:#0ea5e9;
+  --amber:#a16207; --amber-ink:#7c4a03; --amber-soft:#fef6e4; --amber-line:#f3e3b8;
+  --emerald:#047857; --emerald-soft:#e8f8f1; --emerald-line:#b6e6cf;
+  --danger:#b42318; --danger-soft:#fef4f3; --danger-line:#f6dbd7;
+  /* shape */
+  --r-s:10px; --r-m:14px; --r:18px; --r-l:24px;
+  --shadow-1:0 1px 2px rgba(15,23,42,.05);
+  --shadow-2:0 1px 2px rgba(15,23,42,.04), 0 14px 34px -18px rgba(15,23,42,.22);
+  --shadow-3:0 2px 4px rgba(15,23,42,.05), 0 24px 48px -24px rgba(15,23,42,.28);
+  --w:920px;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"D2Coding",Menlo,Consolas,"Liberation Mono",monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
+html{scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
-  font-size:16px;line-height:1.62;-webkit-text-size-adjust:100%;
-  word-break:keep-all;
+  font-family:var(--sans);font-size:16px;line-height:1.7;
+  letter-spacing:-.006em;word-break:keep-all;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
 }
-h1,h2,h3,h4{margin:0;letter-spacing:-.01em;line-height:1.35}
+h1,h2,h3,h4{margin:0;line-height:1.32;letter-spacing:-.028em;font-weight:800}
 p{margin:0}
-a{color:var(--accent)}
-.wrap{max-width:940px;margin:0 auto;padding:0 20px}
+a{color:var(--brand-strong);text-decoration:none;border-bottom:1px solid var(--brand-mid);padding-bottom:1px;transition:color .15s,border-color .15s}
+a:hover{color:var(--brand);border-color:var(--brand)}
+b,strong{font-weight:700;color:var(--ink)}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 22px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ── hero ── */
-.hero{background:linear-gradient(135deg,#0c3554 0%,#12598f 52%,#1b7fbd 100%);color:#fff;padding:30px 0 26px}
-.kicker{font-size:13px;font-weight:700;letter-spacing:.03em;color:#a7d5f2}
-.hero h1{font-size:31px;font-weight:800;margin:9px 0 7px;letter-spacing:-.025em}
-.hero h1 .amp{color:#8fd6ff}
-.submeta{font-size:14.5px;color:#d3eafb}
-.goal{margin-top:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 15px;font-size:15px;color:#eaf7ff}
+/* ══════════ hero ══════════ */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:#0b1020;
+  padding:44px 0 34px;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(760px 340px at 8% -14%,rgba(99,102,241,.55),transparent 62%),
+    radial-gradient(680px 320px at 96% -6%,rgba(14,165,233,.28),transparent 60%),
+    radial-gradient(520px 280px at 62% 118%,rgba(129,140,248,.22),transparent 62%),
+    linear-gradient(180deg,#0a0f1e 0%,#0e1428 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(620px 320px at 20% 0%,#000 20%,transparent 78%);
+  -webkit-mask-image:radial-gradient(620px 320px at 20% 0%,#000 20%,transparent 78%);
+}
+.hero-in{position:relative;z-index:1}
+.kicker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:600;color:#b9c2d9;letter-spacing:0}
+.kbadge{
+  display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;
+  background:rgba(99,102,241,.24);border:1px solid rgba(165,180,252,.4);
+  color:#d8dcff;font-size:11.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap;
+}
+.hero h1{
+  font-size:clamp(25px,4.1vw,38px);font-weight:800;line-height:1.28;
+  margin:16px 0 0;letter-spacing:-.035em;color:#fff;max-width:22em;
+  text-wrap:balance;
+}
+.hero h1 .amp{color:#a5b4fc}
+.hero h1 .l2{display:block}
+.submeta{margin-top:12px;font-size:13.5px;font-weight:600;color:#a7b1c8;letter-spacing:0}
+.goal{
+  display:flex;gap:11px;align-items:flex-start;
+  margin-top:20px;padding:14px 16px;border-radius:var(--r-m);
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);
+  font-size:14.5px;line-height:1.7;color:#c9d2e6;max-width:44em;
+  backdrop-filter:blur(6px);
+}
 .goal b{color:#fff}
-.prog{margin-top:18px}
-.prog-track{height:11px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
-.prog-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#79e3ad,#4fd0ff);transition:width .4s ease}
-.prog-line{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:13px;color:#d3eafb;font-variant-numeric:tabular-nums;font-weight:600}
+.goal-ic{font-size:15px;line-height:1.55;flex:0 0 auto;opacity:.95}
+.prog{margin-top:24px;max-width:520px}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px;font-weight:700;color:#a9b4cb;font-variant-numeric:tabular-nums;letter-spacing:0}
+.prog-track{height:6px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:9px}
+.prog-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#818cf8,#38bdf8);transition:width .5s cubic-bezier(.22,.61,.36,1)}
 
-/* ── sticky strip ── */
-.strip{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:saturate(150%) blur(8px);border-bottom:1px solid var(--line)}
-.strip-in{max-width:940px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink2);font-weight:600}
-.strip .mini{flex:1;height:7px;border-radius:99px;background:#e5edf4;overflow:hidden;min-width:60px}
-.strip .mini i{display:block;height:100%;width:0;background:linear-gradient(90deg,#13875a,#1f86c9);transition:width .4s ease}
-.strip b{color:var(--accent);font-variant-numeric:tabular-nums}
-.strip .now{font-size:12.5px;color:var(--ink3);font-weight:700;white-space:nowrap}
+/* ══════════ sticky strip ══════════ */
+.strip{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.strip-in{
+  max-width:var(--w);margin:0 auto;padding:0 22px;
+  display:flex;align-items:center;gap:12px;height:56px;
+}
+.strip .now{font-size:11.5px;font-weight:800;color:var(--ink-4);letter-spacing:.08em;white-space:nowrap}
+.strip .cnt{font-size:13px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:0}
+.strip .mini{position:relative;width:72px;height:4px;border-radius:999px;background:var(--line-3);overflow:hidden;flex:0 0 auto}
+.strip .mini i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--sky));transition:width .5s cubic-bezier(.22,.61,.36,1)}
 
-main.wrap{padding-top:22px;padding-bottom:90px}
+/* chips nav */
+.chips{display:flex;gap:6px;overflow-x:auto;margin-left:auto;padding:4px 0;scrollbar-width:none;-ms-overflow-style:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:700;letter-spacing:-.01em;
+  color:var(--ink-2);background:#fff;border:1px solid var(--line-3);
+  border-radius:999px;padding:6px 12px 6px 8px;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
+}
+.chip:hover{background:#f7f8fc;border-color:#c9cfdd;color:var(--ink);box-shadow:var(--shadow-1)}
+.chip .n{
+  display:grid;place-items:center;width:19px;height:19px;border-radius:999px;
+  background:#f1f3f8;color:var(--ink-3);font-size:10.5px;font-weight:900;font-variant-numeric:tabular-nums;
+}
+.chip.done{background:var(--emerald-soft);border-color:var(--emerald-line);color:#05684a}
+.chip.done .n{background:#cdefdf;color:#05684a}
 
-/* ── generic card ── */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin:0 0 20px}
-.card > h2{font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px}
-.card > h2 .em{font-size:20px}
-.sub{font-size:14.5px;color:var(--ink2);margin-top:8px}
+main.wrap{padding-top:26px;padding-bottom:80px}
 
-/* ── schedule table ── */
-.sched{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:12px}
-.sched th{font-size:12px;letter-spacing:.05em;color:var(--ink3);font-weight:700;text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--line)}
-.sched td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-.sched tr:last-child td{border-bottom:0}
-.sched td.t{color:var(--accent);font-weight:800;white-space:nowrap}
-.sched td.m{color:var(--ink3);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tipbox{margin-top:14px;background:var(--accentsoft);border:1px dashed #b7d9ef;border-radius:12px;padding:12px 14px;font-size:14.5px;color:#134c72}
-.tipbox b{color:#0f4570}
+/* ══════════ card ══════════ */
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);
+  box-shadow:var(--shadow-2);padding:26px 28px;margin:0 0 20px;
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.card-head h2,.card > h2{font-size:17px;font-weight:800;display:flex;align-items:center;gap:9px;color:var(--ink);letter-spacing:-.03em}
+.hex,.hicon{
+  display:grid;place-items:center;width:28px;height:28px;border-radius:9px;
+  background:var(--brand-soft);font-size:15px;line-height:1;flex:0 0 auto;
+}
+.head-note{font-size:12px;font-weight:700;color:var(--ink-4);letter-spacing:0;font-variant-numeric:tabular-nums}
+.sub{font-size:14px;color:var(--ink-2);margin-top:10px}
 
-/* ── quick input ── */
-.quick{border:2px solid #cfe6f7;background:linear-gradient(180deg,#fbfdff,#f2f9ff)}
+/* 오늘의 순서 */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.fi{
+  position:relative;border:1px solid var(--line-2);border-radius:var(--r-m);
+  background:linear-gradient(180deg,#fff,var(--surface-2));
+  padding:13px 14px 12px;transition:border-color .15s,box-shadow .15s,transform .15s;
+}
+.fi:hover{border-color:var(--line-3);box-shadow:var(--shadow-1);transform:translateY(-1px)}
+.fi-r{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fi-n{
+  display:grid;place-items:center;width:22px;height:22px;border-radius:7px;
+  background:#f1f3f8;color:var(--ink-3);font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;
+}
+.fi:nth-child(1) .fi-n{background:var(--brand-soft);color:var(--brand-strong)}
+.fi-mn{font-size:11.5px;font-weight:700;color:var(--ink-4);font-variant-numeric:tabular-nums;letter-spacing:0}
+.fi-nm{margin-top:9px;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.45}
+.fi-tag{margin-top:2px;font-size:11.5px;font-weight:700;color:var(--ink-4);letter-spacing:.01em}
+.tipbox{
+  display:flex;gap:11px;align-items:flex-start;
+  margin-top:16px;padding:14px 16px;border-radius:var(--r-m);
+  background:var(--amber-soft);border:1px solid var(--amber-line);
+  font-size:13.8px;line-height:1.72;color:#6b4a0e;
+}
+.tipbox .tic{flex:0 0 auto;font-size:15px;line-height:1.5}
+.tipbox b{color:#5a3c05}
+
+/* ══════════ quick input ══════════ */
+.quick{
+  border-color:#dfe2f8;
+  background:linear-gradient(180deg,#fdfdfe,#fafaff);
+  box-shadow:0 1px 2px rgba(15,23,42,.04),0 18px 40px -26px rgba(79,70,229,.45);
+}
 .qhead{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.qhead h2{font-size:18.5px;font-weight:800}
-.pill{font-size:11.5px;font-weight:800;letter-spacing:.04em;background:#e3f0fa;color:#1a6c9e;border-radius:99px;padding:3px 9px}
-.qhint{font-size:13.5px;color:var(--ink2);margin-top:7px}
-.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.field label{display:block;font-size:12.5px;font-weight:800;color:#2a6589;margin-bottom:5px}
-.field input{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #cdddea;border-radius:10px;padding:10px 12px;min-height:44px}
-.field input::placeholder{color:#a9b7c2}
-.field input:focus{outline:2px solid #94cdec;outline-offset:1px;border-color:var(--accent2)}
+.qhead h2{font-size:17px;font-weight:800;letter-spacing:-.03em}
+.pill{
+  font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  background:#fff;color:var(--brand-strong);border:1px solid #d9ddfa;border-radius:999px;padding:2px 8px;
+}
+.qhint{font-size:13.5px;color:var(--ink-2);margin-top:9px;line-height:1.75;max-width:56em}
+.qhint b{color:var(--ink)}
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.field{min-width:0}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:6px;letter-spacing:0}
+.field input,.stepfill input{
+  width:100%;font:inherit;font-size:14.5px;font-weight:500;color:var(--ink);
+  background:#fff;border:1px solid var(--line-3);border-radius:11px;
+  padding:10px 12px;min-height:44px;letter-spacing:-.01em;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+  -webkit-appearance:none;appearance:none;
+}
+.field input::placeholder,.stepfill input::placeholder{color:#a9b2c2;font-weight:400}
+.field input:hover,.stepfill input:hover{border-color:#c9cfdd}
+.field input:focus,.stepfill input:focus{
+  outline:none;border-color:var(--brand);background:#fff;
+  box-shadow:0 0 0 4px rgba(79,70,229,.13);
+}
 .qmore{margin-top:12px}
-.qmore summary{cursor:pointer;font-size:13.5px;font-weight:800;color:var(--accent);padding:6px 0;list-style:none}
+.qmore summary{
+  cursor:pointer;font-size:12.5px;font-weight:700;color:var(--brand-strong);
+  padding:6px 0;list-style:none;display:inline-flex;align-items:center;gap:6px;
+  border-radius:8px;
+}
 .qmore summary::-webkit-details-marker{display:none}
-.qmore summary::before{content:"＋ ";font-weight:900}
-.qmore[open] summary::before{content:"－ "}
-.qfoot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed #cbe3f4}
-.qfoot .stat{font-size:13px;color:var(--ink2)}
-.qfoot .stat b{color:var(--accent);font-variant-numeric:tabular-nums}
-.btn-ghost{font:inherit;font-size:13px;font-weight:700;color:var(--ink2);background:#fff;border:1px solid #cdddea;border-radius:9px;padding:7px 12px;cursor:pointer;min-height:36px}
-.btn-ghost:hover{background:#f3f8fc}
-.qmsg{margin:10px 0 0;font-size:13px;font-weight:700;color:#a82f2f;background:#fdf1f1;border:1px solid #f2d0d0;border-radius:10px;padding:9px 12px;line-height:1.45}
+.qmore summary::before{content:"＋";font-weight:800;font-size:13px}
+.qmore[open] summary::before{content:"－"}
+.qmore summary:hover{color:var(--brand)}
+.qmore summary:focus-visible{outline:2px solid var(--brand-mid);outline-offset:3px}
+.qmore .qgrid{margin-top:10px;grid-template-columns:1fr 1fr}
+.qfoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-2)}
+.qfoot .stat{font-size:12.5px;color:var(--ink-3);font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.qfoot .stat::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--line-3);flex:0 0 auto;box-shadow:0 0 0 3px rgba(223,227,236,.6)}
+.qfoot .stat b{color:var(--brand-strong);font-variant-numeric:tabular-nums}
+.btn-ghost{
+  font:inherit;font-size:12.5px;font-weight:700;color:var(--ink-2);
+  background:#fff;border:1px solid var(--line-3);border-radius:999px;
+  padding:7px 14px;cursor:pointer;min-height:36px;margin-left:auto;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.btn-ghost:hover{background:#f7f8fc;border-color:#c9cfdd;color:var(--ink)}
+.btn-ghost:focus-visible{outline:2px solid var(--brand-mid);outline-offset:2px}
+.qmsg{
+  display:flex;gap:8px;align-items:flex-start;
+  margin:12px 0 0;font-size:12.5px;font-weight:600;line-height:1.6;
+  color:var(--danger);background:var(--danger-soft);border:1px solid var(--danger-line);
+  border-radius:var(--r-s);padding:10px 13px;
+}
+.qmsg::before{content:"!";flex:0 0 auto;display:grid;place-items:center;width:17px;height:17px;border-radius:999px;background:#f8d7d3;color:#8a1c12;font-size:11px;font-weight:900;margin-top:1px}
 .qmsg[hidden]{display:none}
 
-/* ── step inline fill (step 2 · step 3) ── */
-.stepfill{display:grid;gap:9px;background:#f2f9ff;border:1.5px solid #cfe6f7;border-radius:14px;padding:13px 15px;margin:14px 0 12px}
-.stepfill .tt{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13.5px;font-weight:800;color:#1a5d85}
-.stepfill .badge-mini{font-size:11px;font-weight:900;letter-spacing:.02em;background:#dceffb;color:#1a6c9e;border-radius:99px;padding:2px 8px}
-.stepfill .row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.stepfill label{font-size:12.5px;font-weight:800;color:#2a6589;flex:0 0 auto}
-.stepfill input{flex:1 1 190px;min-width:0;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #cdddea;border-radius:10px;padding:10px 12px;min-height:44px}
-.stepfill input::placeholder{color:#a9b7c2}
-.stepfill input:focus{outline:2px solid #94cdec;outline-offset:1px;border-color:var(--accent2)}
-.stepfill .hint{font-size:12.5px;color:var(--ink2);font-weight:600;margin:0;line-height:1.5}
-.stepfill .hint b{color:#1a6c9e}
+/* ══════════ step shell ══════════ */
+.step{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);
+  box-shadow:var(--shadow-2);margin:0 0 20px;overflow:hidden;
+  scroll-margin-top:74px;transition:border-color .25s,box-shadow .25s;
+}
+.step-head{
+  display:flex;gap:15px;align-items:center;
+  padding:22px 28px 18px;border-bottom:1px solid var(--line-2);
+  background:linear-gradient(180deg,#fcfcfe,#fff);
+}
+.badge{
+  flex:0 0 auto;width:44px;height:44px;border-radius:13px;
+  background:var(--brand-soft);color:var(--brand-strong);
+  display:grid;place-items:center;font-weight:900;font-size:15.5px;letter-spacing:-.03em;
+  border:1px solid #dfe2ff;
+  transition:background .25s,color .25s,border-color .25s;
+}
+.step.done .badge{background:var(--emerald-soft);color:var(--emerald);border-color:var(--emerald-line)}
+.step.done{border-color:#e3efe9}
+.step-title{font-size:19px;font-weight:800;letter-spacing:-.035em;color:var(--ink);line-height:1.35}
+.step-meta{font-size:12.5px;font-weight:600;color:var(--ink-3);margin-top:4px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step-body{padding:20px 28px 24px}
+.lead{font-size:15px;color:var(--ink-2);line-height:1.8}
+.lead strong{color:var(--ink);font-weight:700}
+.h3{
+  font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.025em;
+  margin:26px 0 12px;display:flex;align-items:center;gap:9px;
+}
+.h3 .dot{width:5px;height:5px;border-radius:999px;background:var(--brand);flex:0 0 auto;box-shadow:0 0 0 3px var(--brand-soft)}
+.h3:first-child{margin-top:0}
+
+/* ══════════ alerts & notes ══════════ */
+.loginbox{
+  display:flex;gap:12px;align-items:flex-start;
+  background:var(--danger-soft);border:1px solid var(--danger-line);border-left:3px solid #d92d20;
+  border-radius:var(--r-m);padding:15px 17px;margin:16px 0 6px;
+  font-size:14px;line-height:1.75;color:#7a2a22;
+}
+.loginbox .ic{
+  flex:0 0 auto;display:grid;place-items:center;width:26px;height:26px;border-radius:9px;
+  background:#fbe3e0;font-size:13px;line-height:1;margin-top:1px;
+}
+.loginbox .tt{display:block;font-weight:800;color:#8f1f16;font-size:14.5px;margin-bottom:3px;letter-spacing:-.02em}
+.loginbox b{color:#8f1f16}
+
+.warn{display:grid;gap:9px;margin:14px 0 0;padding:0;list-style:none}
+.warn li{
+  display:flex;gap:12px;align-items:flex-start;
+  background:var(--surface-2);border:1px solid var(--line-2);border-radius:var(--r-m);
+  padding:14px 16px;font-size:14px;line-height:1.75;color:var(--ink-2);
+  transition:border-color .15s,background .15s;
+}
+.warn li:hover{border-color:var(--line-3);background:#fff}
+.warn .num{
+  flex:0 0 24px;height:24px;border-radius:999px;
+  background:#fff;color:var(--brand-strong);border:1px solid #dfe2ff;
+  font-size:11.5px;font-weight:900;display:grid;place-items:center;margin-top:2px;
+  font-variant-numeric:tabular-nums;
+}
+.warn b{color:var(--ink)}
+.warn .tt{display:block;font-weight:800;color:var(--ink);font-size:14.2px;margin-bottom:3px;letter-spacing:-.02em}
+
+.point{
+  display:flex;gap:11px;align-items:flex-start;
+  background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:var(--r-m);
+  padding:14px 16px;font-size:14px;line-height:1.75;color:#6b4a0e;margin:14px 0;
+}
+.point .ic{
+  flex:0 0 auto;display:grid;place-items:center;width:25px;height:25px;border-radius:8px;
+  background:#fbeccd;font-size:12.5px;line-height:1;margin-top:1px;
+}
+.point b{color:#5a3c05}
+.point.warnred{background:var(--danger-soft);border-color:var(--danger-line);color:#7a2a22}
+.point.warnred .ic{background:#fbe3e0}
+.point.warnred b{color:#8f1f16}
+
+.freepaid{
+  background:#f8f9ff;border:1px solid #e5e7f8;border-radius:var(--r-m);
+  padding:14px 16px;margin:14px 0;font-size:14px;line-height:1.75;color:var(--ink-2);
+}
+.freepaid p{margin:0}
+.freepaid b{color:var(--ink)}
+.fprow{display:flex;gap:10px;align-items:flex-start}
+.fptag{
+  flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.01em;border-radius:999px;
+  padding:3px 9px;margin-top:1px;white-space:nowrap;
+}
+.fptag.free{background:#e7e9ff;color:var(--brand-ink)}
+.fptag.paid{background:#fdf0dd;color:#8a5a00}
+
+/* ══════════ prompt card ══════════ */
+.promptcard{
+  border:1px solid #e3e6f2;border-radius:var(--r);overflow:hidden;
+  margin:16px 0;background:#fff;box-shadow:var(--shadow-1);
+}
+.ptool{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:9px 11px 9px 16px;background:#f9fafd;border-bottom:1px solid #eceff6;
+}
+.plabel{
+  display:flex;align-items:center;gap:8px;min-width:0;
+  font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#57617a;
+}
+.plabel::before{content:"";width:5px;height:5px;border-radius:999px;background:var(--brand);flex:0 0 auto;box-shadow:0 0 0 3px var(--brand-soft)}
+.plabel .hint{font-weight:500;letter-spacing:0;color:var(--ink-4);margin-left:2px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.copy{
+  display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+  font:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.01em;
+  color:var(--ink);background:#fff;border:1px solid var(--line-3);border-radius:999px;
+  padding:0 13px;height:34px;cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
+}
+.copy::before{content:"⧉";font-size:13px;line-height:1;opacity:.55;color:var(--ink-2)}
+.copy:hover{background:#f6f7fb;border-color:#c6ccdb;box-shadow:var(--shadow-1)}
+.copy:focus-visible{outline:2px solid var(--brand-mid);outline-offset:2px}
+.copy:active{transform:translateY(1px)}
+.copy.copied{background:var(--emerald-soft);border-color:var(--emerald-line);color:#05684a}
+.copy.copied::before{content:"✓";opacity:1;color:var(--emerald);font-weight:900}
+pre.prompt{
+  margin:0;padding:20px 22px 22px;
+  font-family:var(--sans);font-size:14.3px;font-weight:400;
+  line-height:1.95;letter-spacing:-.004em;color:#1c2434;
+  white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;
+  background:#fff;
+}
+pre.prompt b,pre.prompt strong{font-weight:700}
+.ph{
+  display:inline;background:#fff5e0;color:#8a5b06;
+  border-radius:6px;padding:2px 6px;font-weight:700;
+  box-shadow:inset 0 0 0 1px #f2e2bb;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+.ph.filled{background:#e6f8f0;color:#07674a;box-shadow:inset 0 0 0 1px #bfe8d6}
+
+/* ══════════ tabs ══════════ */
+.tabs{
+  display:flex;gap:4px;padding:5px;margin:16px 0 4px;
+  background:#f4f5f9;border:1px solid var(--line-2);border-radius:var(--r-m);
+  overflow-x:auto;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  font:inherit;font-size:13px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+  color:var(--ink-3);background:transparent;border:0;border-radius:10px;
+  padding:9.5px 13px;min-height:40px;cursor:pointer;
+  transition:background .15s,color .15s,box-shadow .15s;
+}
+.tab:hover{color:var(--ink-2);background:rgba(255,255,255,.7)}
+.tab.is-on{background:#fff;color:var(--brand-strong);box-shadow:0 1px 2px rgba(15,23,42,.09),0 0 0 1px rgba(15,23,42,.04)}
+.tab:focus-visible{outline:2px solid var(--brand-mid);outline-offset:2px}
+.tabpanel[hidden]{display:none}
+.tabpanel .promptcard{margin-top:14px}
+
+/* ══════════ stepfill ══════════ */
+.stepfill{
+  display:grid;gap:10px;
+  background:linear-gradient(180deg,#f8f9ff,#fcfcff);
+  border:1px solid #e4e6f7;border-radius:var(--r);
+  padding:16px 18px;margin:16px 0 14px;
+}
+.stepfill .tt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:800;color:var(--brand-ink);letter-spacing:-.01em}
+.stepfill .badge-mini{
+  font-size:10.5px;font-weight:700;letter-spacing:0;
+  background:#fff;color:var(--ink-3);border:1px solid #e2e4f3;
+  border-radius:999px;padding:2px 8px;
+}
+.stepfill .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stepfill label{font-size:12px;font-weight:700;color:var(--ink-2);flex:0 0 auto;letter-spacing:0}
+.stepfill input{flex:1 1 200px;min-width:0}
+.stepfill .hint{font-size:12.5px;color:var(--ink-3);font-weight:500;margin:0;line-height:1.65;letter-spacing:0}
+.stepfill .hint b{color:var(--brand-strong)}
 .stepfill .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stepfill .cell{display:flex;flex-direction:column;gap:4px;min-width:0}
+.stepfill .cell{display:flex;flex-direction:column;gap:5px;min-width:0}
 .stepfill .cell input{flex:0 0 auto;width:100%}
 .stepfill .cell label{margin:0}
 @media (max-width:560px){.stepfill .row2{grid-template-columns:1fr}}
 
-/* ── chips nav ── */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 16px;margin-top:2px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--accent);background:#fff;border:1px solid #cfe3f2;border-radius:99px;padding:8px 14px;text-decoration:none;white-space:nowrap}
-.chip .n{font-size:11.5px;opacity:.75}
-.chip.done{background:var(--donesoft);border-color:#b8e4ce;color:#0f6b47}
+/* ══════════ how-to ══════════ */
+.how{display:grid;gap:9px;margin-top:12px}
+.how .it{
+  display:flex;gap:13px;align-items:flex-start;
+  background:var(--surface-2);border:1px solid var(--line-2);border-radius:var(--r-m);
+  padding:14px 16px;transition:border-color .15s,background .15s;
+}
+.how .it:hover{border-color:var(--line-3);background:#fff}
+.how .sn{
+  flex:0 0 24px;height:24px;border-radius:8px;
+  background:#fff;border:1px solid var(--line-3);color:var(--ink-2);
+  font-weight:800;font-size:11.5px;display:grid;place-items:center;margin-top:2px;
+  font-variant-numeric:tabular-nums;
+}
+.how .tt{font-weight:700;color:var(--ink);display:block;margin-bottom:3px;font-size:14.2px;letter-spacing:-.02em;line-height:1.55}
+.how .dd{font-size:13.5px;color:var(--ink-2);line-height:1.75}
+.how .it.alt{background:#fffcf4;border-color:var(--amber-line)}
+.how .it.alt .sn{background:#fff;border-color:#efdcb0;color:var(--amber-ink)}
+.uien{font-size:12px;color:var(--ink-4);font-weight:600;margin:2px 0 0;letter-spacing:0}
+.opt-tag{
+  display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand-ink);border:1px solid #dfe2ff;
+  font-size:10.5px;font-weight:800;letter-spacing:.03em;
+}
+kbd{
+  font-family:var(--mono);font-size:11.5px;font-weight:700;
+  background:#fff;border:1px solid var(--line-3);border-bottom-width:2px;
+  border-radius:6px;padding:1px 6px;color:#33405c;white-space:nowrap;
+}
 
-/* ── step card ── */
-.step{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);margin:0 0 20px;overflow:hidden;scroll-margin-top:66px}
-.step-head{display:flex;gap:14px;align-items:center;padding:20px 22px 0}
-.badge{flex:0 0 auto;width:48px;height:48px;border-radius:14px;background:var(--accentsoft);color:var(--accent);display:grid;place-items:center;font-weight:900;font-size:16px;letter-spacing:-.02em}
-.step.done .badge{background:var(--donesoft);color:var(--done)}
-.step-title{font-size:20.5px;font-weight:800;letter-spacing:-.02em}
-.step-meta{font-size:13px;font-weight:700;color:var(--ink3);margin-top:3px}
-.step-body{padding:12px 22px 20px}
-.lead{font-size:15.5px;color:var(--ink2)}
-.lead strong{color:var(--ink)}
-.h3{font-size:15px;font-weight:800;color:#123f5e;margin:20px 0 8px;display:flex;align-items:center;gap:7px}
-.h3 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);flex:0 0 auto}
+/* ══════════ ways ══════════ */
+.ways{display:grid;gap:9px;margin-top:4px}
+.way{
+  display:flex;gap:13px;align-items:flex-start;
+  border:1px solid var(--line-2);border-radius:var(--r-m);
+  padding:14px 16px;background:var(--surface-2);
+  transition:border-color .15s,background .15s;
+}
+.way:hover{border-color:var(--line-3);background:#fff}
+.way.best{border-color:var(--emerald-line);background:#f7fdfa}
+.way.best:hover{background:#f2fcf7}
+.way .key{
+  flex:0 0 26px;height:26px;border-radius:8px;
+  background:#fff;border:1px solid var(--line-3);color:var(--ink-2);
+  font-weight:900;font-size:11.5px;display:grid;place-items:center;margin-top:1px;
+}
+.way.best .key{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.way .tt{font-weight:700;color:var(--ink);font-size:14.2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;letter-spacing:-.02em;line-height:1.55}
+.way .tag{
+  font-size:10px;font-weight:800;letter-spacing:.04em;background:var(--emerald);color:#fff;
+  border-radius:999px;padding:2px 8px;
+}
+.way .dd{font-size:13.5px;color:var(--ink-2);margin-top:3px;line-height:1.75}
 
-/* ── warnings ── */
-.loginbox{display:flex;gap:13px;align-items:flex-start;background:#fdf1f1;border:1.5px solid #f2d0d0;border-left:5px solid #b23a3a;border-radius:13px;padding:14px 16px;margin:0 0 14px;font-size:15px;color:#7d2626}
-.loginbox .ic{flex:0 0 auto;font-size:19px;line-height:1.2}
-.loginbox .tt{display:block;font-weight:800;color:#8f1f1f;font-size:15.5px;margin-bottom:3px}
-.loginbox b{color:#8f1f1f}
-.warn{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}
-.warn li{display:flex;gap:12px;background:#f9fbfd;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:14.5px;color:var(--ink2)}
-.warn .num{flex:0 0 27px;height:27px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;margin-top:1px}
-.warn b{color:var(--ink)}
-.warn .tt{display:block;font-weight:800;color:#123f5e;font-size:14.5px;margin-bottom:2px}
+/* ══════════ faq ══════════ */
+.faq{margin-top:10px}
+.faq-head{
+  display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:20px;
+  padding:0 2px 8px;font-size:11px;font-weight:800;color:var(--ink-4);letter-spacing:.06em;
+  border-bottom:1px solid var(--line);
+}
+.faq-row{
+  display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:20px;
+  padding:13px 2px;border-bottom:1px solid var(--line-2);align-items:start;
+}
+.faq-row:last-child{border-bottom:0}
+.faq-q{font-size:13.8px;font-weight:700;color:var(--ink);line-height:1.7;letter-spacing:-.02em;position:relative;padding-left:24px}
+.faq-q::before{
+  content:"Q";position:absolute;left:0;top:1px;
+  display:grid;place-items:center;width:17px;height:17px;border-radius:6px;
+  background:var(--brand-soft);color:var(--brand-strong);font-size:10.5px;font-weight:900;
+}
+.faq-a{font-size:13.8px;color:var(--ink-2);line-height:1.75}
 
-/* ── prompt card ── */
-.promptcard{border:1px solid #d7e7f4;background:#f6fbff;border-radius:14px;overflow:hidden;margin:12px 0}
-.ptool{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 9px 7px 14px;background:#ebf5fd;border-bottom:1px solid #dbeaf6}
-.plabel{font-size:12px;font-weight:800;letter-spacing:.06em;color:#2a6d97}
-.plabel .hint{font-weight:600;letter-spacing:0;color:#6c93ac;margin-left:6px}
-.copy{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13.5px;font-weight:800;color:#fff;background:var(--accent);border:0;border-radius:10px;padding:9px 15px;min-height:40px;cursor:pointer;transition:background .15s,transform .05s;white-space:nowrap}
-.copy:hover{background:#0e5181}
-.copy:active{transform:translateY(1px)}
-.copy.copied{background:var(--done)}
-pre.prompt{margin:0;padding:14px 16px;font-family:var(--mono);font-size:13.5px;line-height:1.72;color:#1b2b38;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
-.ph{background:#fff0c2;color:#7d5100;border-radius:4px;padding:1px 2px;font-weight:700;box-decoration-break:clone}
-.ph.filled{background:#d8f2e4;color:#0d6642}
-
-/* ── callout ── */
-.point{display:flex;gap:10px;background:#fff8e8;border:1px solid #f4e0b3;border-radius:12px;padding:12px 14px;font-size:14.5px;color:#6b4c00;margin:12px 0}
-.point.warnred{background:#fdf1f1;border-color:#f2cfcf;color:#7d2626}
-.point .ic{flex:0 0 auto}
-.point b{color:inherit}
-
-/* ── free / paid note (step 1) ── */
-.freepaid{background:#f1f8fc;border:1px solid #cfe3f1;border-left:5px solid var(--accent2);border-radius:12px;padding:12px 14px;margin:12px 0;display:grid;gap:9px;font-size:14.5px;color:#23414f;line-height:1.6}
-.freepaid p{margin:0}
-.freepaid b{color:#0f4570}
-.fprow{display:flex;gap:9px;align-items:flex-start}
-.fptag{flex:0 0 auto;font-size:11.5px;font-weight:900;letter-spacing:.02em;border-radius:99px;padding:2px 9px;margin-top:2px;white-space:nowrap}
-.fptag.free{background:#e3f0fa;color:#1a6c9e}
-.fptag.paid{background:#fdf0dd;color:#8a5a00}
-
-/* ── tabs (step 3) ── */
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 12px}
-.tab{font:inherit;font-size:14px;font-weight:800;color:var(--ink2);background:#fff;border:1px solid #cdddea;border-radius:11px;padding:10px 15px;min-height:44px;cursor:pointer}
-.tab:hover{background:#f4f9fd}
-.tab.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
-.tabpanel[hidden]{display:none}
-.tabpanel .promptcard{margin-top:0}
-
-/* ── howto numbered ── */
-.how{display:grid;gap:10px;margin-top:12px}
-.how .it{display:flex;gap:12px;background:#f9fbfd;border:1px solid var(--line);border-radius:12px;padding:13px 14px}
-.how .sn{flex:0 0 26px;height:26px;border-radius:8px;background:#e4f0fa;color:var(--accent);font-weight:900;font-size:13px;display:grid;place-items:center}
-.how .tt{font-weight:800;color:#123f5e;display:block;margin-bottom:2px;font-size:14.5px}
-.how .dd{font-size:14px;color:var(--ink2)}
-.how .it.alt{background:#fff8e8;border-color:#f4e0b3}
-.how .it.alt .sn{background:#fbe7bd;color:#8a5a00}
-.uien{font-size:12.5px;color:var(--ink3);font-weight:600;margin:-2px 0 0}
-kbd{font-family:var(--mono);font-size:12.5px;background:#eef3f8;border:1px solid #d7e1ea;border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:#24404f;font-weight:700}
-
-/* ── ways (step 5) ── */
-.ways{display:grid;gap:10px;margin-top:12px}
-.way{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fbfdff}
-.way.best{border-color:#b8e4ce;background:#f4fdf8}
-.way .key{flex:0 0 28px;height:28px;border-radius:9px;background:#e4f0fa;color:var(--accent);font-weight:900;font-size:13.5px;display:grid;place-items:center}
-.way.best .key{background:var(--done);color:#fff}
-.way .tt{font-weight:800;color:#123f5e;font-size:14.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.way .tag{font-size:11px;font-weight:900;letter-spacing:.03em;background:var(--done);color:#fff;border-radius:99px;padding:2px 8px}
-.way .dd{font-size:14px;color:var(--ink2);margin-top:2px}
-
-/* ── faq ── */
-.faq{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
-.faq th{font-size:12px;letter-spacing:.05em;color:var(--ink3);text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--line)}
-.faq td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
-.faq td:first-child{width:36%;font-weight:800;color:#123f5e}
-.faq tr:last-child td{border-bottom:0}
-
-/* ── checkrow ── */
-.checkrow{display:flex;align-items:center;gap:12px;margin-top:18px;padding:14px;border:1.5px solid #d3e2ee;border-radius:13px;background:#fbfdff;cursor:pointer;font-size:15px;font-weight:700;color:var(--ink2);min-height:56px;position:relative;transition:background .15s,border-color .15s}
-.checkrow:hover{background:#f4f9fd}
+/* ══════════ checkrow ══════════ */
+.checkrow{
+  display:flex;align-items:center;gap:13px;margin-top:22px;
+  padding:14px 16px;min-height:62px;
+  border:1px solid var(--line-3);border-radius:var(--r-m);
+  background:#fcfcfe;cursor:pointer;font-size:14.5px;font-weight:700;color:var(--ink-2);
+  position:relative;letter-spacing:-.02em;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.checkrow:hover{background:#f7f8fd;border-color:#c8cedd}
 .checkrow input{position:absolute;opacity:0;width:1px;height:1px}
-.checkrow .box{flex:0 0 27px;height:27px;border:2px solid #b7cada;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:900;background:#fff;transition:.15s}
-.checkrow input:checked + .box{background:var(--done);border-color:var(--done)}
+.checkrow .box{
+  flex:0 0 24px;height:24px;border:1.5px solid #c3cadb;border-radius:8px;
+  display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900;
+  background:#fff;transition:background .18s,border-color .18s,transform .12s;
+}
+.checkrow input:checked + .box{background:var(--emerald);border-color:var(--emerald)}
 .checkrow input:checked + .box::after{content:"✓"}
-.checkrow input:focus-visible + .box{outline:2px solid #7cc3ea;outline-offset:2px}
-.checkrow.on{background:var(--donesoft);border-color:#b3e0c9}
-.checkrow.on .txt{color:#0f6b47}
-.checkrow .txt small{display:block;font-weight:600;font-size:12.5px;color:var(--ink3)}
+.checkrow input:focus-visible + .box{outline:2px solid var(--brand-mid);outline-offset:3px}
+.checkrow:active .box{transform:scale(.94)}
+.checkrow .txt{line-height:1.5}
+.checkrow .txt small{display:block;font-weight:500;font-size:12px;color:var(--ink-4);letter-spacing:0;margin-top:2px}
+.checkrow.on{background:var(--emerald-soft);border-color:var(--emerald-line)}
+.checkrow.on .txt{color:#05684a}
+.checkrow.on .txt small{color:#3f8a6f}
 
-/* ── outro ── */
-.quote{background:linear-gradient(135deg,#0c3554,#17618f);color:#eaf7ff;border-radius:16px;padding:20px 22px;font-size:15.5px;line-height:1.75}
-.quote b{color:#8fd6ff}
-.hand{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.hand .it{background:#f8fbfe;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:14px;color:var(--ink2)}
-.hand .it b{display:block;color:#123f5e;font-size:14.5px;margin-bottom:3px}
-.hand .it .big{font-size:19px;font-weight:900;color:var(--accent2);display:block;margin-bottom:4px}
+/* ══════════ quote / hand ══════════ */
+.quote{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0b1020 0%,#1a2145 55%,#221f4a 100%);
+  color:#dde2f7;border-radius:var(--r);padding:24px 26px;
+  font-size:14.6px;line-height:1.9;letter-spacing:-.01em;
+  border:1px solid rgba(255,255,255,.07);
+}
+.quote::before{
+  content:"“";position:absolute;right:18px;top:-6px;
+  font-size:76px;line-height:1;color:rgba(165,180,252,.16);font-weight:800;
+}
+.quote b{color:#b9c3ff}
+.hand{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.hand .it{
+  background:var(--surface-2);border:1px solid var(--line-2);border-radius:var(--r-m);
+  padding:15px 16px;font-size:13px;color:var(--ink-3);line-height:1.65;
+  transition:border-color .15s,background .15s,transform .15s;
+}
+.hand .it:hover{border-color:var(--line-3);background:#fff;transform:translateY(-1px)}
+.hand .it b{display:block;color:var(--ink);font-size:13.8px;margin-bottom:3px;letter-spacing:-.02em}
+.hand .it .big{
+  font-size:11.5px;font-weight:900;color:var(--brand-strong);
+  display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;
+  background:var(--brand-soft);margin-bottom:9px;letter-spacing:0;
+}
 
-footer{border-top:1px solid var(--line);background:#fff;padding:22px 0 34px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.7}
-footer b{color:var(--ink2)}
+footer{border-top:1px solid var(--line);background:#fff;padding:26px 0 40px;text-align:center;color:var(--ink-4);font-size:12px;line-height:1.8;letter-spacing:0}
+footer b{color:var(--ink-3);font-weight:700}
 
-/* ── responsive ── */
+/* ══════════ responsive ══════════ */
+@media (max-width:820px){
+  .hero{padding:34px 0 28px}
+  .hero h1{max-width:none}
+  .flow{grid-template-columns:1fr 1fr}
+  .hand{grid-template-columns:1fr}
+  .hand .it{display:flex;gap:11px;align-items:center;padding:13px 14px}
+  .hand .it .big{margin:0}
+  .hand .it b{margin:0}
+  .hand .it span:last-child{color:var(--ink-3);font-size:12.5px}
+}
 @media (max-width:760px){
-  .hero{padding:24px 0 22px}
-  .hero h1{font-size:24px}
-  .submeta{font-size:13.5px}
-  .goal{font-size:14px}
+  .wrap{padding:0 16px}
+  .strip-in{padding:0 16px;gap:10px;height:54px}
+  .strip .now,.strip .mini{display:none}
+  .chips{margin-left:0;width:100%;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,#000 90%,transparent 100%)}
+  .tabs{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,#000 90%,transparent 100%)}
+  .card{padding:22px 18px;border-radius:20px}
+  .step-head{padding:18px 18px 15px;gap:12px}
+  .step-body{padding:16px 18px 20px}
+  .step-title{font-size:17px}
+  .badge{width:40px;height:40px;border-radius:12px;font-size:14px}
   .qgrid{grid-template-columns:1fr 1fr}
   .qgrid .field.dest{grid-column:1 / -1}
-  .step-head{padding:18px 16px 0;gap:12px}
-  .step-body{padding:12px 16px 18px}
-  .step-title{font-size:18px}
-  .badge{width:42px;height:42px;border-radius:12px;font-size:15px}
-  .card{padding:18px 16px}
-  pre.prompt{font-size:13px;padding:13px 14px}
-  .hand{grid-template-columns:1fr}
-  .hand .it{display:flex;gap:10px;align-items:baseline}
-  .hand .it .big{font-size:16px;margin:0}
-  .hand .it b{margin:0}
-  .faq, .faq tbody, .faq tr, .faq td{display:block;width:100%}
-  .faq thead{display:none}
-  .faq tr{border-bottom:1px solid var(--line);padding:10px 0}
-  .faq tr:last-child{border-bottom:0}
-  .faq td{border:0;padding:0 0 4px}
-  .faq td:first-child{width:auto;font-size:14px}
-  .faq td:last-child{padding-bottom:0;font-size:14px}
-  .strip .now{display:none}
+  .qmore .qgrid{grid-template-columns:1fr}
+  pre.prompt{font-size:13.8px;padding:16px 16px 18px;line-height:1.9}
+  .ptool{padding:8px 9px 8px 13px}
+  .plabel .hint{display:none}
+  .copy{height:36px}
+  .faq-head{display:none}
+  .faq-row{grid-template-columns:1fr;gap:4px;padding:13px 0}
+  .fprow{flex-direction:column;gap:7px}
+  .fptag{margin-top:0}
+  .faq-q{padding-left:22px}
+  .quote{padding:20px 18px;font-size:14px}
+  .quote::before{font-size:60px;right:12px}
+  .stepfill .row{flex-direction:column;align-items:stretch}
+  .stepfill .row label{font-size:12px}
+  .stepfill input{flex:1 1 auto}
 }
-@media (max-width:430px){
-  .hero h1{font-size:21.5px}
+@media (max-width:480px){
+  .hero{padding:30px 0 26px}
+  .hero h1{font-size:23px;letter-spacing:-.03em}
+  .kicker{font-size:11.5px;gap:8px}
+  .goal{font-size:13.5px;padding:13px 14px}
   .qgrid{grid-template-columns:1fr}
   .qgrid .field.dest{grid-column:auto}
-  .copy{padding:9px 12px;font-size:13px}
-  .checkrow{font-size:14.5px}
+  .flow{grid-template-columns:1fr 1fr;gap:7px}
+  .fi{padding:11px 12px 11px}
+  .fi-nm{font-size:13.2px;margin-top:7px}
+  .fi-mn{font-size:11px}
+  .card{padding:20px 16px}
+  .step-head{padding:16px 16px 14px}
+  .step-body{padding:14px 16px 18px}
+  .warn li{padding:13px 14px}
+  .point,.freepaid,.loginbox{padding:13px 14px;font-size:13.6px}
+  .btn-ghost{margin-left:0;min-height:40px}
+  .qfoot .stat{width:100%}
+  .checkrow{font-size:14px;padding:13px 14px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <div class="wrap">
-    <div class="kicker">숭의여대 평생교육원 · 도서관정보시스템론 · 2026. 12. 12.(토) · 컴퓨터실습실 320호</div>
-    <h1>ChatGPT 무료버전으로 여행 준비 <span class="amp">&amp;</span><br>나만의 여행 웹앱 만들기</h1>
-    <div class="submeta">ChatGPT 무료버전(웹) · 60분 · 설치 없음 · 결제 없음</div>
-    <div class="goal">오늘은 AI에게 물어보기만 하지 않습니다. <b>숙소 동네 고르기 → 일정 짜고 고치기 → 내 폰에서 열리는 여행 앱 만들기</b>, 이 세 가지를 한 번에 끝냅니다.</div>
+  <div class="wrap hero-in">
+    <div class="kicker">
+      <span class="kbadge">2026. 12. 12 (토)</span>
+      <span>숭의여대 평생교육원 · 도서관정보시스템론 · 컴퓨터실습실 320호</span>
+    </div>
+    <h1>ChatGPT 무료버전으로 여행 준비 <span class="amp">&amp;</span> <span class="l2">나만의 여행 웹앱 만들기</span></h1>
+    <p class="submeta">ChatGPT 무료버전(웹) · 60분 · 설치 없음 · 결제 없음</p>
+    <p class="goal"><span class="goal-ic" aria-hidden="true">🎯</span><span>오늘은 AI에게 물어보기만 하지 않습니다. <b>숙소 동네 고르기 → 일정 짜고 고치기 → 내 폰에서 열리는 여행 앱 만들기</b>, 이 세 가지를 한 번에 끝냅니다.</span></p>
     <div class="prog">
+      <div class="prog-top"><span id="cntHero">0 / 6 단계 완료</span><span id="minsHero">약 0분 / 60분</span></div>
       <div class="prog-track" role="progressbar" aria-labelledby="cntHero" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" id="heroBar"><div class="prog-fill" id="barFill"></div></div>
-      <div class="prog-line"><span id="cntHero">0 / 6 단계 완료</span><span id="minsHero">약 0분 / 60분</span></div>
     </div>
   </div>
 </header>
@@ -284,8 +630,16 @@ footer b{color:var(--ink2)}
 <div class="strip">
   <div class="strip-in">
     <span class="now">내 진행</span>
+    <span class="cnt"><b id="cntMini">0/6</b></span>
     <div class="mini" aria-hidden="true"><i id="miniFill"></i></div>
-    <span><b id="cntMini">0/6</b></span>
+    <nav class="chips" aria-label="단계 바로가기">
+      <a class="chip" href="#step0"><span class="n">0</span> 준비</a>
+      <a class="chip" href="#step1"><span class="n">1</span> 숙소 동네</a>
+      <a class="chip" href="#step2"><span class="n">2</span> 일정표</a>
+      <a class="chip" href="#step3"><span class="n">3</span> 고치기</a>
+      <a class="chip" href="#step4"><span class="n">4</span> 웹앱</a>
+      <a class="chip" href="#step5"><span class="n">5</span> 폰에서</a>
+    </nav>
   </div>
 </div>
 
@@ -293,19 +647,19 @@ footer b{color:var(--ink2)}
 
   <!-- 오늘의 순서 -->
   <section class="card">
-    <h2><span class="em">🗺️</span> 오늘의 순서</h2>
-    <table class="sched">
-      <thead><tr><th>순서</th><th>내용</th><th style="text-align:right">시간</th></tr></thead>
-      <tbody>
-        <tr><td class="t">준비</td><td>로그인과 목표</td><td class="m">5분</td></tr>
-        <tr><td class="t">Step 1</td><td>숙소 동네·공항 이동 비교</td><td class="m">10분</td></tr>
-        <tr><td class="t">Step 2</td><td>일정표 만들기</td><td class="m">10분</td></tr>
-        <tr><td class="t">Step 3</td><td>대화로 고치기</td><td class="m">5분</td></tr>
-        <tr><td class="t">Step 4</td><td>여행 웹앱</td><td class="m">20분</td></tr>
-        <tr><td class="t">Step 5</td><td>폰에서 열기</td><td class="m">10분</td></tr>
-      </tbody>
-    </table>
-    <div class="tipbox"><b>응답을 기다리는 30~60초가 이 실습의 핵심 시간입니다.</b> 멍하니 기다리지 말고, 다음 단계 프롬프트의 <b>[대괄호]</b>를 미리 채워 두세요. 60분 안에 끝나는 비결이 여기에 있습니다.</div>
+    <div class="card-head">
+      <h2><span class="hicon" aria-hidden="true">🗺️</span> 오늘의 순서</h2>
+      <span class="head-note">6단계 · 총 60분</span>
+    </div>
+    <div class="flow">
+      <div class="fi"><div class="fi-r"><span class="fi-n">0</span><span class="fi-mn">5분</span></div><div class="fi-nm">로그인과 목표</div><div class="fi-tag">준비</div></div>
+      <div class="fi"><div class="fi-r"><span class="fi-n">1</span><span class="fi-mn">10분</span></div><div class="fi-nm">숙소 동네·공항 이동 비교</div><div class="fi-tag">Step 1</div></div>
+      <div class="fi"><div class="fi-r"><span class="fi-n">2</span><span class="fi-mn">10분</span></div><div class="fi-nm">일정표 만들기</div><div class="fi-tag">Step 2</div></div>
+      <div class="fi"><div class="fi-r"><span class="fi-n">3</span><span class="fi-mn">5분</span></div><div class="fi-nm">대화로 고치기</div><div class="fi-tag">Step 3</div></div>
+      <div class="fi"><div class="fi-r"><span class="fi-n">4</span><span class="fi-mn">20분</span></div><div class="fi-nm">여행 웹앱</div><div class="fi-tag">Step 4</div></div>
+      <div class="fi"><div class="fi-r"><span class="fi-n">5</span><span class="fi-mn">10분</span></div><div class="fi-nm">폰에서 열기</div><div class="fi-tag">Step 5</div></div>
+    </div>
+    <div class="tipbox"><span class="tic" aria-hidden="true">💡</span><span><b>응답을 기다리는 30~60초가 이 실습의 핵심 시간입니다.</b> 멍하니 기다리지 말고, 다음 단계 프롬프트의 <b>[대괄호]</b>를 미리 채워 두세요. 60분 안에 끝나는 비결이 여기에 있습니다.</span></div>
   </section>
 
   <!-- 내 조건 빠른 입력 -->
@@ -335,15 +689,6 @@ footer b{color:var(--ink2)}
     </div>
     <p class="qmsg" id="qmsg" role="status" hidden></p>
   </section>
-
-  <nav class="chips" aria-label="단계 바로가기">
-    <a class="chip" href="#step0"><span class="n">0</span> 준비</a>
-    <a class="chip" href="#step1"><span class="n">1</span> 숙소 동네</a>
-    <a class="chip" href="#step2"><span class="n">2</span> 일정표</a>
-    <a class="chip" href="#step3"><span class="n">3</span> 고치기</a>
-    <a class="chip" href="#step4"><span class="n">4</span> 웹앱</a>
-    <a class="chip" href="#step5"><span class="n">5</span> 폰에서</a>
-  </nav>
 
   <!-- ══════ STEP 0 ══════ -->
   <article class="step" id="step0" data-step="0">
@@ -390,7 +735,7 @@ footer b{color:var(--ink2)}
       <p class="lead">아래를 그대로 복사해 붙여넣고, <span class="ph">[대괄호]</span> 안만 내 조건으로 바꾸세요. <strong>(예시는 오사카 2박 3일)</strong></p>
 
       <div class="promptcard">
-        <div class="ptool"><span class="plabel">프롬프트 1<span class="hint">그대로 복사해서 붙여넣기</span></span><button class="copy" type="button">⧉ 복사</button></div>
+        <div class="ptool"><span class="plabel">프롬프트 1<span class="hint">그대로 복사해서 붙여넣기</span></span><button class="copy" type="button">복사</button></div>
 <pre class="prompt">너는 여행 숙소 도우미야. 아래 조건에 맞춰 '숙소 잡기 좋은 동네' 3곳을 골라 주고, 공항에서 그 동네로 가는 방법까지 표로 비교해줘.
 
 - 여행지: <span class="ph" data-k="destination">[오사카]</span>
@@ -412,7 +757,7 @@ footer b{color:var(--ink2)}
         <div class="fprow"><span class="fptag free">무료 버전에서도 충분</span><p>동네 특징과 공항 교통편은 웹 검색으로 <b>30초 안에</b> 나옵니다. 다만 <b>1박 가격대와 교통 요금은 조회 시점의 추정치</b>이니, 예약 전에 함께 받은 공식 사이트나 숙박 예약 앱에서 실제 가격을 확인하세요.</p></div>
       </div>
 
-      <div class="point"><span class="ic">🔍</span><span><b>확인 포인트</b> — 표에 <b>동네 이름이 현지어까지</b> 나왔나요? 공항에서 걸리는 시간과 요금이 표로 정리됐는지 보고, <b>마음에 드는 동네 1곳을 골라 두세요.</b> 그 동네 이름은 Step 2 위쪽 <b>'고른 동네' 칸</b>에 적으면 프롬프트 2에 자동으로 들어갑니다.</span></div>
+      <div class="point"><span class="ic" aria-hidden="true">🔍</span><span><b>확인 포인트</b> — 표에 <b>동네 이름이 현지어까지</b> 나왔나요? 공항에서 걸리는 시간과 요금이 표로 정리됐는지 보고, <b>마음에 드는 동네 1곳을 골라 두세요.</b> 그 동네 이름은 Step 2 위쪽 <b>'고른 동네' 칸</b>에 적으면 프롬프트 2에 자동으로 들어갑니다.</span></div>
 
       <label class="checkrow">
         <input type="checkbox" data-step="1">
@@ -444,7 +789,7 @@ footer b{color:var(--ink2)}
       </div>
 
       <div class="promptcard">
-        <div class="ptool"><span class="plabel">프롬프트 2<span class="hint">같은 대화에 이어서</span></span><button class="copy" type="button">⧉ 복사</button></div>
+        <div class="ptool"><span class="plabel">프롬프트 2<span class="hint">같은 대화에 이어서</span></span><button class="copy" type="button">복사</button></div>
 <pre class="prompt">이제 Step 1에서 고른 <span class="ph" data-k="area">[난바]</span> 동네를 숙소 거점으로 잡고 <span class="ph" data-k="nights">[2박 3일]</span> 일정표를 짜줘. 첫날 오전에 공항에 도착하고, 마지막 날 오후에 공항에서 출발하는 걸로.
 
 - 숙소: <span class="ph" data-k="areaHotel">[난바 근처 호텔]</span>
@@ -459,9 +804,9 @@ footer b{color:var(--ink2)}
 - 지도·사진·이미지 없이 텍스트 표만 출력하고, 되묻는 질문으로 끝내지 말고 일정표로 마무리해줘.</pre>
       </div>
 
-      <div class="point"><span class="ic">🔍</span><span><b>확인 포인트</b> — Step 1에서 고른 동네가 숙소 거점으로 들어갔나요? 첫날 오전 공항 도착·마지막 날 오후 출발에 맞춰 짜였는지 보세요. AI가 시간을 어긋나게 짜는 경우가 가장 흔합니다. <b>답변 끝에 이동 경로 지도 카드가 저절로 붙어도</b> 답 내용은 정상입니다.</span></div>
+      <div class="point"><span class="ic" aria-hidden="true">🔍</span><span><b>확인 포인트</b> — Step 1에서 고른 동네가 숙소 거점으로 들어갔나요? 첫날 오전 공항 도착·마지막 날 오후 출발에 맞춰 짜였는지 보세요. AI가 시간을 어긋나게 짜는 경우가 가장 흔합니다. <b>답변 끝에 이동 경로 지도 카드가 저절로 붙어도</b> 답 내용은 정상입니다.</span></div>
 
-      <div class="point warnred"><span class="ic">⏰</span><span><b>영업시간·휴무일은 꼭 교차 확인</b> — AI는 몇 년 전 블로그를 근거로 영업시간이나 휴무일을 자신 있게 틀리게 알려주는 일이 많습니다. 식당·관광지 이름으로 <b>공식 사이트나 지도 앱의 최신 정보</b>를 한 번 대조하고, 예약이 필요한 곳은 AI가 준 링크를 직접 열어 확인하세요.</span></div>
+      <div class="point warnred"><span class="ic" aria-hidden="true">⏰</span><span><b>영업시간·휴무일은 꼭 교차 확인</b> — AI는 몇 년 전 블로그를 근거로 영업시간이나 휴무일을 자신 있게 틀리게 알려주는 일이 많습니다. 식당·관광지 이름으로 <b>공식 사이트나 지도 앱의 최신 정보</b>를 한 번 대조하고, 예약이 필요한 곳은 AI가 준 링크를 직접 열어 확인하세요.</span></div>
 
       <label class="checkrow">
         <input type="checkbox" data-step="2">
@@ -492,14 +837,14 @@ footer b{color:var(--ink2)}
 
       <div class="tabpanel" data-panel="rain">
         <div class="promptcard">
-          <div class="ptool"><span class="plabel">프롬프트 3-①</span><button class="copy" type="button">⧉ 복사</button></div>
+          <div class="ptool"><span class="plabel">프롬프트 3-①</span><button class="copy" type="button">복사</button></div>
 <pre class="prompt">3일차 오후에 비가 온대. 실내 위주로 바꿔줘. 바뀐 부분만 표로 보여줘.</pre>
         </div>
       </div>
 
       <div class="tabpanel" data-panel="walk" hidden>
         <div class="promptcard">
-          <div class="ptool"><span class="plabel">프롬프트 3-②</span><button class="copy" type="button">⧉ 복사</button></div>
+          <div class="ptool"><span class="plabel">프롬프트 3-②</span><button class="copy" type="button">복사</button></div>
 <pre class="prompt">걷는 시간이 너무 길어. 같은 동네 안에서 도는 코스로 줄이고, 이동은 지하철 위주로 다시 짜줘.</pre>
         </div>
       </div>
@@ -513,19 +858,19 @@ footer b{color:var(--ink2)}
           </div>
         </div>
         <div class="promptcard">
-          <div class="ptool"><span class="plabel">프롬프트 3-③</span><button class="copy" type="button">⧉ 복사</button></div>
+          <div class="ptool"><span class="plabel">프롬프트 3-③</span><button class="copy" type="button">복사</button></div>
 <pre class="prompt">예산을 1인 <span class="ph" data-k="cutBudget">[20만원]</span> 줄여야 해. 식당은 한 끼 <span class="ph" data-k="mealBudget">[1만 5천원]</span> 이하로 바꿔줘.</pre>
         </div>
       </div>
 
       <div class="tabpanel" data-panel="again" hidden>
         <div class="promptcard">
-          <div class="ptool"><span class="plabel">프롬프트 3-④</span><button class="copy" type="button">⧉ 복사</button></div>
+          <div class="ptool"><span class="plabel">프롬프트 3-④</span><button class="copy" type="button">복사</button></div>
 <pre class="prompt">이미 간 곳과 먹은 메뉴는 빼고, 아직 안 가 본 곳으로 다시 추천해줘. 바뀐 부분만 표로 보여줘.</pre>
         </div>
       </div>
 
-      <div class="point"><span class="ic">💡</span><span><b>요령</b> — "바뀐 부분만 보여줘"를 꼭 붙이세요. 그러지 않으면 일정표를 처음부터 다시 써서 앞의 좋은 부분까지 바뀝니다. 조건을 두 개 이상 한꺼번에 주면 AI가 하나를 빠뜨리기도 합니다. <b>여행 중에도 같은 대화</b>에 "이미 간 곳은 빼고 남은 일정만 다시 짜줘"라고 이어서 물으면, 앞의 조건을 기억한 채 필요한 부분만 고쳐 줍니다.</span></div>
+      <div class="point"><span class="ic" aria-hidden="true">💡</span><span><b>요령</b> — "바뀐 부분만 보여줘"를 꼭 붙이세요. 그러지 않으면 일정표를 처음부터 다시 써서 앞의 좋은 부분까지 바뀝니다. 조건을 두 개 이상 한꺼번에 주면 AI가 하나를 빠뜨리기도 합니다. <b>여행 중에도 같은 대화</b>에 "이미 간 곳은 빼고 남은 일정만 다시 짜줘"라고 이어서 물으면, 앞의 조건을 기억한 채 필요한 부분만 고쳐 줍니다.</span></div>
 
       <label class="checkrow">
         <input type="checkbox" data-step="3">
@@ -548,7 +893,7 @@ footer b{color:var(--ink2)}
       <p class="lead">Step 2의 일정표를 앱으로 바꿉니다. 응답이 오래 걸리는 단계이니, 기다리는 동안 Step 5의 폰으로 옮기는 방법을 미리 읽어 두세요.</p>
 
       <div class="promptcard">
-        <div class="ptool"><span class="plabel">프롬프트 4<span class="hint">그대로 복사</span></span><button class="copy" type="button">⧉ 복사</button></div>
+        <div class="ptool"><span class="plabel">프롬프트 4<span class="hint">그대로 복사</span></span><button class="copy" type="button">복사</button></div>
 <pre class="prompt">위 일정표를 여행 중에 폰으로 보면서 쓰는 웹앱으로 만들어줘. 아래를 꼭 지켜줘.
 
 1) 외부 라이브러리 없이 HTML 파일 1개로. CSS와 JavaScript는 파일 안에 넣고, 인터넷이 없어도 열려야 해. CDN·외부 폰트·외부 이미지 금지, 아이콘은 이모지로.
@@ -560,9 +905,9 @@ footer b{color:var(--ink2)}
 7) 파일 이름은 travel.html. 전체 코드를 HTML 코드 블록 하나에 한 번에 다 보여줘. 코드를 나눠서 보내지 마.</pre>
       </div>
 
-      <div class="point"><span class="ic">⏳</span><span><b>탭이 멈춘 것처럼 보여도 기다리세요</b> — Step 4는 코드가 길어 생성에 1~2분 걸립니다. 그동안 브라우저 탭이 60초 이상 <b>'응답 없음'처럼 멈춘 듯</b> 보일 수 있지만 정상적으로 생성 중이니 <b>닫지 말고 기다리세요.</b> 닫으면 처음부터 다시 해야 합니다.</span></div>
+      <div class="point"><span class="ic" aria-hidden="true">⏳</span><span><b>탭이 멈춘 것처럼 보여도 기다리세요</b> — Step 4는 코드가 길어 생성에 1~2분 걸립니다. 그동안 브라우저 탭이 60초 이상 <b>'응답 없음'처럼 멈춘 듯</b> 보일 수 있지만 정상적으로 생성 중이니 <b>닫지 말고 기다리세요.</b> 닫으면 처음부터 다시 해야 합니다.</span></div>
 
-      <h3 class="h3"><span class="dot"></span> 앱 확인과 파일 저장 <span style="font-weight:600;font-size:12.5px;color:var(--ink3)">(2026년 현재 한국어 화면 기준)</span></h3>
+      <h3 class="h3"><span class="dot"></span> 앱 확인과 파일 저장 <span style="font-weight:600;font-size:12.5px;color:var(--ink-4);letter-spacing:0">(2026년 현재 한국어 화면 기준)</span></h3>
       <p class="uien">(영문 화면에서는 <b>Preview</b> / <b>Copy code</b> / <b>Wrap lines</b>)</p>
       <div class="how">
         <div class="it alt"><span class="sn">1</span><span><span class="tt">기본 경로 — 코드 복사 → 메모장 → travel.html</span><span class="dd">코드 블록의 <kbd>코드 복사</kbd> → PC의 <b>메모장</b>에 붙여넣기 → 파일 → <b>다른 이름으로 저장</b> → 이름 <kbd>travel.html</kbd>, 형식 <b>'모든 파일'</b>, 인코딩 <b>'UTF-8'</b> → 더블클릭하면 브라우저에서 열립니다. <b>로그인 여부·환경과 상관없이 항상 되는 방법</b>입니다.</span></span></div>
@@ -570,10 +915,10 @@ footer b{color:var(--ink2)}
         <div class="it"><span class="sn">3</span><span><span class="tt">참고</span><span class="dd">ChatGPT의 캔버스(Canvas)는 2026년 5월에 종료되어, 지금은 <b>코드 블록의 미리보기 + 코드 복사</b>가 표준입니다. 코드 블록에는 '다운로드' 버튼이 없습니다.</span></span></div>
       </div>
 
-      <div class="point warnred"><span class="ic">⚠️</span><span><b>미리보기 버튼이 안 보인다면</b> — 원래 그런 화면·환경일 수 있으니 그냥 <b>코드 복사</b>로 저장하면 됩니다. 코드가 HTML로 인식되지 않은 것 같을 때만 아래 프롬프트를 한 번 붙여넣으세요.</span></div>
+      <div class="point warnred"><span class="ic" aria-hidden="true">⚠️</span><span><b>미리보기 버튼이 안 보인다면</b> — 원래 그런 화면·환경일 수 있으니 그냥 <b>코드 복사</b>로 저장하면 됩니다. 코드가 HTML로 인식되지 않은 것 같을 때만 아래 프롬프트를 한 번 붙여넣으세요.</span></div>
 
       <div class="promptcard">
-        <div class="ptool"><span class="plabel">프롬프트 4-보조<span class="hint">미리보기 버튼이 안 보이고 코드가 HTML로 인식되지 않을 때만</span></span><button class="copy" type="button">⧉ 복사</button></div>
+        <div class="ptool"><span class="plabel">프롬프트 4-보조<span class="hint">미리보기 버튼이 안 보이고 코드가 HTML로 인식되지 않을 때만</span></span><button class="copy" type="button">복사</button></div>
 <pre class="prompt">HTML 코드 블록으로 다시 보여줘. 미리보기(Preview)가 되는 형태로.</pre>
       </div>
 
@@ -610,7 +955,7 @@ footer b{color:var(--ink2)}
         </div>
       </div>
 
-      <h3 class="h3"><span class="dot"></span> 여행 중에는 이렇게 씁니다 <span style="font-weight:600;font-size:12.5px;color:var(--ink3)">(같은 대화에 이어서)</span></h3>
+      <h3 class="h3"><span class="dot"></span> 여행 중에는 이렇게 씁니다 <span style="font-weight:600;font-size:12.5px;color:var(--ink-4);letter-spacing:0">(같은 대화에 이어서)</span></h3>
       <div class="how">
         <div class="it"><span class="sn">📷</span><span><span class="tt">메뉴판·영수증 사진</span><span class="dd">폰으로 찍어 대화창에 붙이고 "이 메뉴판 번역해주고, 이 가격이 이 동네에서 적정한지 알려줘"라고 물으면 됩니다. 사진을 그대로 읽어 줍니다.</span></span></div>
         <div class="it"><span class="sn">🗺️</span><span><span class="tt">지도·택시용 현지어</span><span class="dd">일정표에 적힌 현지어 이름을 복사해 지도 앱에 검색하고, 택시 기사님께는 그 화면을 그대로 보여주세요. 말이 통하지 않아도 목적지는 전달됩니다.</span></span></div>
@@ -618,46 +963,74 @@ footer b{color:var(--ink2)}
       </div>
 
       <h3 class="h3"><span class="dot"></span> 먼저 끝났다면 — 보너스 미션 4가지</h3>
-      <p class="lead" style="font-size:14.5px">같은 대화에 이어서 부탁하면 됩니다. 하나만 골라도, 넷 다 해도 좋습니다. <strong>보너스는 앱 코드 전체를 다시 출력하므로 채팅 한도가 빨리 찰 수 있습니다</strong> — 시간이 남은 분만 <b>1개씩</b> 시도하고, 한도가 걱정되면 <b>새 대화</b>에서 진행하세요.</p>
+      <p class="lead" style="font-size:14px">같은 대화에 이어서 부탁하면 됩니다. 하나만 골라도, 넷 다 해도 좋습니다. <strong>보너스는 앱 코드 전체를 다시 출력하므로 채팅 한도가 빨리 찰 수 있습니다</strong> — 시간이 남은 분만 <b>1개씩</b> 시도하고, 한도가 걱정되면 <b>새 대화</b>에서 진행하세요.</p>
 
       <div class="promptcard">
-        <div class="ptool"><span class="plabel">보너스 ① 환율 계산기 탭</span><button class="copy" type="button">⧉ 복사</button></div>
+        <div class="ptool"><span class="plabel">보너스 ① 환율 계산기 탭</span><button class="copy" type="button">복사</button></div>
 <pre class="prompt">상단에 '환율' 탭을 추가해줘. 100엔 = <span class="ph">[930]</span>원 기준으로 엔→원, 원→엔 양방향 계산이 되고, 환율은 화면에서 직접 고칠 수 있게.</pre>
       </div>
 
       <div class="promptcard">
-        <div class="ptool"><span class="plabel">보너스 ② 다크모드 토글</span><button class="copy" type="button">⧉ 복사</button></div>
+        <div class="ptool"><span class="plabel">보너스 ② 다크모드 토글</span><button class="copy" type="button">복사</button></div>
 <pre class="prompt">오른쪽 위에 해/달 모양 토글 버튼을 넣고 다크모드로 바꿀 수 있게 해줘. 다크모드 설정도 localStorage에 저장해줘.</pre>
       </div>
 
       <div class="promptcard">
-        <div class="ptool"><span class="plabel">보너스 ③ 현지 회화·주문 카드</span><button class="copy" type="button">⧉ 복사</button></div>
+        <div class="ptool"><span class="plabel">보너스 ③ 현지 회화·주문 카드</span><button class="copy" type="button">복사</button></div>
 <pre class="prompt">'회화' 탭을 추가해줘. 공항·식당·길찾기에서 쓸 <span class="ph">[일본어]</span> 표현 12개를 카드로 보여주고, 카드를 누르면 화면 가득 큰 글씨로 커져서 직원에게 그대로 보여줄 수 있게 해줘. 발음은 한글 표기로.</pre>
       </div>
 
       <div class="promptcard">
-        <div class="ptool"><span class="plabel">보너스 ④ 간편 정산 탭</span><button class="copy" type="button">⧉ 복사</button></div>
+        <div class="ptool"><span class="plabel">보너스 ④ 간편 정산 탭</span><button class="copy" type="button">복사</button></div>
 <pre class="prompt">'정산' 탭을 추가해줘. 쓴 돈을 항목별로 적으면 합계와 1인당 금액을 자동으로 계산하고, 지출 내역도 localStorage에 저장해줘. 통화는 <span class="ph">[엔]</span>으로 적고 원화 환산도 같이 보여줘.</pre>
       </div>
 
-      <h3 class="h3"><span class="dot"></span> 막혔을 때 — 당황하지 말고 이 네 줄</h3>
-      <table class="faq">
-        <thead><tr><th>증상</th><th>이렇게 하세요</th></tr></thead>
-        <tbody>
-          <tr><td>"무료 사용 한도에 도달했어요"</td><td>잠시 기다리거나, 이미 받은 코드를 복사해 저장해 두고 옆 사람과 함께 진행하세요. 선생님께 알려 주세요.</td></tr>
-          <tr><td>코드가 중간에 잘려서 나와요</td><td>"코드가 잘렸어. 잘린 부분부터 이어서 보여줘."</td></tr>
-          <tr><td>미리보기가 하얗게만 나와요</td><td>"미리보기가 하얗게 나와. 오류 난 부분만 고쳐서 전체 코드를 다시 보여줘."</td></tr>
-          <tr><td>교통·장소 링크가 안 열려요</td><td>동네 이름이나 교통편 이름으로 직접 검색하세요. AI가 링크를 그럴듯하게 만들기도 합니다.</td></tr>
-        </tbody>
-      </table>
+      <h3 class="h3"><span class="dot"></span> 옵션: 나만의 마이너 갤러리 웹앱 만들기 <span class="opt-tag">심화</span></h3>
+      <p class="lead" style="font-size:14px">본 실습(Step 1~4)을 다 마친 뒤 시간이 남거나 집에 가서 <strong>새 대화</strong>를 열어 실행해 보세요. 무료버전은 대화 하나에서 네 번의 질문으로 끝내는 게 안전해서, 여행 실습과 섞지 않고 새 대화에서 시작합니다. 여행 앱과 똑같은 방식으로, 이번엔 내 관심사 커뮤니티를 만듭니다.</p>
 
-      <div class="quote" style="margin-top:18px">AI는 답을 주는 도구가 아니라, <b>조건을 주면 일을 해 주는 도우미</b>입니다. '조건 주기 → 한 가지만 고쳐 달라 하기 → 결과물을 파일로 꺼내 쓰기'는 여행뿐 아니라 보고서, 안내문, 행사 준비에도 그대로 통합니다.</div>
+      <div class="stepfill">
+        <div class="tt">🎨 갤러리 주제 <span class="badge-mini">적으면 프롬프트에 반영</span></div>
+        <div class="row">
+          <label for="f-gal">주제</label>
+          <input id="f-gal" data-bind="galleryTopic" type="text" placeholder="도서관 덕후, 동네 카페, 고양이" autocomplete="off" enterkeyhint="done">
+        </div>
+        <p class="hint">주제만 바꾸면 갤러리 이름과 샘플 글의 소재가 그 주제로 바뀝니다. 비워 두면 예시(<b>도서관 덕후</b>)로 복사됩니다. 회사·학교 이름이나 실명처럼 공개되면 곤란한 주제는 피하세요.</p>
+      </div>
+
+      <div class="promptcard">
+        <div class="ptool"><span class="plabel">옵션 프롬프트<span class="hint">새 대화에 붙여넣기</span></span><button class="copy" type="button">복사</button></div>
+<pre class="prompt">너는 커뮤니티 웹앱 개발자야. '<span class="ph" data-k="galleryTopic">[도서관 덕후]</span>' 마이너 갤러리 스타일 커뮤니티를 폰에서 쓰는 웹앱으로 만들어줘. 아래를 꼭 지켜줘.
+
+1) 외부 라이브러리 없이 HTML 파일 1개로. CSS와 JavaScript는 파일 안에 넣고, 인터넷이 없어도 열려야 해. CDN·외부 폰트·외부 이미지 금지, 아이콘은 이모지로.
+2) 모바일 화면에 최적화(폭 360~430px). PC에서 열면 가운데 정렬.
+3) 상단 바: '<span class="ph" data-k="galleryTopic">[도서관 덕후]</span> 마이너 갤러리' 제목과 개념글 보기 토글. 그 아래 탭: 전체 / 일반 / 질문 / 후기.
+4) 글 목록: 말머리(일반·질문·후기) | 제목 | [댓글수] | 닉네임 | 작성시간(방금 전·3분 전) | 조회 | 추천. 목록 위에 새 글쓰기 버튼.
+5) 글을 누르면 상세 보기: 제목·닉네임·작성시간·조회, 본문, 추천/비추천 버튼, 댓글 목록과 댓글 작성칸.
+6) 새 글쓰기 폼: 말머리 선택, 제목, 닉네임(기본 'ㅇㅇ'), 본문, 등록 버튼.
+7) 글·댓글·추천·조회수는 localStorage에 저장해서 폰을 닫았다 열어도 그대로 남게 해줘.
+8) 처음 열면 주제에 맞는 재치 있는 샘플 글 4~5개와 댓글 2~3개씩 미리 채워 둬. 말투는 인터넷 커뮤니티처럼 가볍게, 비속어·혐오 표현 없이.
+9) 글씨는 크게, 버튼은 손가락으로 누르기 쉽게. 색은 <span class="ph">[남색]</span> 계열.
+10) 파일 이름은 gallery.html. 전체 코드를 HTML 코드 블록 하나에 한 번에 다 보여줘. 코드를 나눠서 보내지 마.</pre>
+      </div>
+
+      <div class="point"><span class="ic" aria-hidden="true">💡</span><span><b>결과 확인</b> — 나온 코드는 Step 4와 똑같이 <b>코드 복사 → 메모장 → gallery.html</b>로 저장해 폰에서 열어 보세요. 샘플 글이 비어 있거나 탭이 안 먹으면 <b>"샘플 글 5개와 댓글까지 채워서 전체 코드를 다시 보여줘"</b>라고 한 번만 부탁하면 됩니다.</span></div>
+
+      <h3 class="h3"><span class="dot"></span> 막혔을 때 — 당황하지 말고 이 네 줄</h3>
+      <div class="faq">
+        <div class="faq-head"><span>증상</span><span>이렇게 하세요</span></div>
+        <div class="faq-row"><div class="faq-q">"무료 사용 한도에 도달했어요"</div><div class="faq-a">잠시 기다리거나, 이미 받은 코드를 복사해 저장해 두고 옆 사람과 함께 진행하세요. 선생님께 알려 주세요.</div></div>
+        <div class="faq-row"><div class="faq-q">코드가 중간에 잘려서 나와요</div><div class="faq-a">"코드가 잘렸어. 잘린 부분부터 이어서 보여줘."</div></div>
+        <div class="faq-row"><div class="faq-q">미리보기가 하얗게만 나와요</div><div class="faq-a">"미리보기가 하얗게 나와. 오류 난 부분만 고쳐서 전체 코드를 다시 보여줘."</div></div>
+        <div class="faq-row"><div class="faq-q">교통·장소 링크가 안 열려요</div><div class="faq-a">동네 이름이나 교통편 이름으로 직접 검색하세요. AI가 링크를 그럴듯하게 만들기도 합니다.</div></div>
+      </div>
+
+      <div class="quote" style="margin-top:20px">AI는 답을 주는 도구가 아니라, <b>조건을 주면 일을 해 주는 도우미</b>입니다. '조건 주기 → 한 가지만 고쳐 달라 하기 → 결과물을 파일로 꺼내 쓰기'는 여행뿐 아니라 보고서, 안내문, 행사 준비에도 그대로 통합니다.</div>
 
       <h3 class="h3"><span class="dot"></span> 오늘 손에 남는 세 가지</h3>
       <div class="hand">
-        <div class="it"><span class="big">①</span><b>동네·공항 이동 비교표</b>공식 링크 포함</div>
-        <div class="it"><span class="big">②</span><b>2박 3일 일정표</b>고른 동네 거점</div>
-        <div class="it"><span class="big">③</span><b>travel.html</b>폰에서 열리는 앱</div>
+        <div class="it"><span class="big">①</span><b>동네·공항 이동 비교표</b><span>공식 링크 포함</span></div>
+        <div class="it"><span class="big">②</span><b>2박 3일 일정표</b><span>고른 동네 거점</span></div>
+        <div class="it"><span class="big">③</span><b>travel.html</b><span>폰에서 열리는 앱</span></div>
       </div>
 
       <label class="checkrow">
