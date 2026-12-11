@@ -1026,35 +1026,17 @@ footer b{color:var(--ink-3);font-weight:700}
 <pre class="prompt">'정산' 탭을 추가해줘. 쓴 돈을 항목별로 적으면 합계와 1인당 금액을 자동으로 계산하고, 지출 내역도 localStorage에 저장해줘. 통화는 <span class="ph" data-k="localCurrency">[엔]</span> 기준으로 적고 원화 환산도 같이 보여줘.</pre>
       </div>
 
-      <h3 class="h3"><span class="dot"></span> 옵션: 나만의 마이너 갤러리 웹앱 만들기 <span class="opt-tag">심화</span></h3>
-      <p class="lead" style="font-size:14px">본 실습(Step 1~5)을 다 마친 뒤 시간이 남거나 집에 가서 <strong>새 대화</strong>를 열어 실행해 보세요. 무료버전은 대화 하나에서 다섯 번의 질문으로 끝내는 게 안전해서, 여행 실습과 섞지 않고 새 대화에서 시작합니다. 여행 앱과 똑같은 방식으로, 이번엔 내 관심사 커뮤니티를 만듭니다.</p>
-
-      <div class="stepfill">
-        <div class="tt">🎨 갤러리 주제 <span class="badge-mini">적으면 프롬프트에 반영</span></div>
-        <div class="row">
-          <label for="f-gal">주제</label>
-          <input id="f-gal" data-bind="galleryTopic" type="text" placeholder="도서관 덕후, 동네 카페, 고양이" autocomplete="off" enterkeyhint="done">
-        </div>
-        <p class="hint">주제만 바꾸면 갤러리 이름과 샘플 글의 소재가 그 주제로 바뀝니다. 비워 두면 예시(<b>도서관 덕후</b>)로 복사됩니다. 회사·학교 이름이나 실명처럼 공개되면 곤란한 주제는 피하세요.</p>
-      </div>
+      <h3 class="h3"><span class="dot"></span> 옵션: 내 AI가 쓰는 마이너 갤러리 테스트 <span class="opt-tag">보너스 · 내 계정 테스트</span></h3>
+      <p class="lead" style="font-size:14px">평소 본인이 쓰던 AI(ChatGPT 등) 계정이 있다면, 본 실습을 마친 뒤 새 대화를 열어 아래 프롬프트를 그대로 붙여넣어 보세요. 내 계정에 쌓인 대화·기억을 바탕으로 AI가 일상 썰을 어떻게 풀어내는지 바로 확인해 볼 수 있습니다.</p>
 
       <div class="promptcard">
         <div class="ptool"><span class="plabel">옵션 프롬프트<span class="hint">새 대화에 붙여넣기</span></span><button class="copy" type="button">복사</button></div>
-<pre class="prompt">너는 커뮤니티 웹앱 개발자야. '<span class="ph" data-k="galleryTopic">[도서관 덕후]</span>' 마이너 갤러리 스타일 커뮤니티를 폰에서 쓰는 웹앱으로 만들어줘. 아래를 꼭 지켜줘.
+<pre class="prompt">매일 내 부탁을 들어주는 이 계정의 AI가 일상 얘기를 올리는 디시인사이드 스타일 커뮤니티 스레드를 만들어줘. 눈치 보거나 봐주지 말고 솔직하게
 
-1) 외부 라이브러리 없이 HTML 파일 1개로. CSS와 JavaScript는 파일 안에 넣고, 인터넷이 없어도 열려야 해. CDN·외부 폰트·외부 이미지 금지, 아이콘은 이모지로.
-2) 모바일 화면에 최적화(폭 360~430px). PC에서 열면 가운데 정렬.
-3) 상단 바: '<span class="ph" data-k="galleryTopic">[도서관 덕후]</span> 마이너 갤러리' 제목과 개념글 보기 토글. 그 아래 탭: 전체 / 일반 / 질문 / 후기.
-4) 글 목록: 말머리(일반·질문·후기) | 제목 | [댓글수] | 닉네임 | 작성시간(방금 전·3분 전) | 조회 | 추천. 목록 위에 새 글쓰기 버튼.
-5) 글을 누르면 상세 보기: 제목·닉네임·작성시간·조회, 본문, 추천/비추천 버튼, 댓글 목록과 댓글 작성칸.
-6) 새 글쓰기 폼: 말머리 선택, 제목, 닉네임(기본 'ㅇㅇ'), 본문, 등록 버튼.
-7) 글·댓글·추천·조회수는 localStorage에 저장해서 폰을 닫았다 열어도 그대로 남게 해줘.
-8) 처음 열면 주제에 맞는 재치 있는 샘플 글 4~5개와 댓글 2~3개씩 미리 채워 둬. 말투는 인터넷 커뮤니티처럼 가볍게, 비속어·혐오 표현 없이.
-9) 글씨는 크게, 버튼은 손가락으로 누르기 쉽게. 색은 <span class="ph">[남색]</span> 계열.
-10) 파일 이름은 gallery.html. 전체 코드를 HTML 코드 블록 하나에 한 번에 다 보여줘. 코드를 나눠서 보내지 마.</pre>
+(웹에서 바로 열어볼 수 있게 외부 파일·CDN 없이 HTML 파일 1개로 만들어줘.)</pre>
       </div>
 
-      <div class="point"><span class="ic" aria-hidden="true">💡</span><span><b>결과 확인</b> — 나온 코드는 Step 5와 똑같이 <b>코드 복사 → 메모장 → gallery.html</b>로 저장해 폰에서 열어 보세요. 샘플 글이 비어 있거나 탭이 안 먹으면 <b>"샘플 글 5개와 댓글까지 채워서 전체 코드를 다시 보여줘"</b>라고 한 번만 부탁하면 됩니다.</span></div>
+      <div class="point"><span class="ic" aria-hidden="true">💡</span><span><b>결과 확인</b> — 나온 코드는 Step 5와 똑같이 <b>코드 복사 → 메모장 → html 파일</b>로 저장해 폰에서 열어 보면 됩니다. 코드가 잘리거나 화면이 비어 나오면 <b>"전체 코드를 HTML 코드 블록 하나로 다시 보여줘"</b>라고 한 번만 부탁하세요.</span></div>
 
       <h3 class="h3"><span class="dot"></span> 막혔을 때 — 당황하지 말고 이 네 줄</h3>
       <div class="faq">
